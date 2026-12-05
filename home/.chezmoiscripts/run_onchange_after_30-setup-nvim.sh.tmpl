@@ -7,7 +7,8 @@ set -euo pipefail
 # Fresh machine: the bootstrap shell's PATH predates ~/.local/bin and the mise shims
 export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
 
-# Re-run when the mason tool list changes:
+# Re-run when the plugin/extras/tool lists change:
+# init.lua hash: {{ include "private_dot_config/nvim/init.lua" | sha256sum }}
 # lsp.lua hash: {{ include "private_dot_config/nvim/lua/plugins/lsp.lua" | sha256sum }}
 
 # `+Lazy! sync` waits for plugins, but mason installs its tools asynchronously and a plain `+qa`
@@ -26,7 +27,27 @@ pcall(require("lazy").load, { plugins = { "mason.nvim" } })
 -- LazyVim.opts() gives the merged list (LazyVim's defaults + ours via opts_extend); plain lazy.nvim
 -- values() would only see our own spec's list
 local opts = (_G.LazyVim and LazyVim.opts("mason.nvim")) or require("lazy.core.plugin").values(plugin, "opts", false)
-local want = opts.ensure_installed or {}
+local want = vim.deepcopy(opts.ensure_installed or {})
+
+-- LSP servers (from the LazyVim extras and lsp.lua) aren't in mason's ensure_installed - LazyVim
+-- hands them to mason-lspconfig, which only installs them when the first file is opened. Add them
+-- here (mapped to mason package names) so a fresh machine has them up front.
+if _G.LazyVim then
+  local ok, servers = pcall(function() return LazyVim.opts("nvim-lspconfig").servers end)
+  local ok_map, map = pcall(function()
+    return require("mason-lspconfig.mappings").get_mason_map().lspconfig_to_package
+  end)
+  if ok and ok_map and servers then
+    for server, sopts in pairs(servers) do
+      local pkg = map[server]
+      local enabled = sopts ~= false and not (type(sopts) == "table" and (sopts.enabled == false or sopts.mason == false))
+      if pkg and enabled and not vim.tbl_contains(want, pkg) then
+        table.insert(want, pkg)
+      end
+    end
+  end
+end
+
 local reg = require("mason-registry")
 reg.refresh() -- no callback = blocking: fetches the package registry on a fresh machine
 

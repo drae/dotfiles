@@ -30,12 +30,29 @@ require("lazy").setup({
         {
             "LazyVim/LazyVim",
             import = "lazyvim.plugins",
+            opts = { colorscheme = "gruvbox-material" },
         },
-        -- import any extras modules here
-        -- { import = "lazyvim.plugins.extras.lang.typescript" },
-        -- { import = "lazyvim.plugins.extras.lang.json" },
-        -- { import = "lazyvim.plugins.extras.ui.mini-animate" },
-        -- import/override with your plugins
+        -- LazyVim extras: enable them here, NOT via :LazyExtras (that writes
+        -- ~/.config/nvim/lazyvim.json, which chezmoi doesn't manage).
+        -- Each one brings its own LSP server, formatter, linter and treesitter parsers.
+        -- k8s / infra
+        { import = "lazyvim.plugins.extras.lang.yaml" },
+        { import = "lazyvim.plugins.extras.lang.helm" },
+        { import = "lazyvim.plugins.extras.lang.docker" },
+        { import = "lazyvim.plugins.extras.lang.ansible" },
+        { import = "lazyvim.plugins.extras.lang.json" },
+        { import = "lazyvim.plugins.extras.lang.toml" },
+        -- website
+        { import = "lazyvim.plugins.extras.lang.astro" },
+        { import = "lazyvim.plugins.extras.lang.typescript" },
+        -- { import = "lazyvim.plugins.extras.lang.tailwind" }, -- uncomment if the site uses Tailwind
+        { import = "lazyvim.plugins.extras.formatting.prettier" },
+        -- writing / scripting
+        { import = "lazyvim.plugins.extras.lang.markdown" },
+        { import = "lazyvim.plugins.extras.lang.python" },
+        -- Claude Code (<leader>a...) - needs the `claude` CLI on PATH
+        { import = "lazyvim.plugins.extras.ai.claudecode" },
+        -- your own plugins / overrides (lua/plugins/*.lua)
         {
             import = "plugins",
         },
@@ -52,4 +69,7 @@ require("lazy").setup({
     checker = {
         enabled = true,
     }, -- automatically check for plugin updates
+    rocks = {
+        enabled = false, -- no plugins here need luarocks; avoids a checkhealth error
+    },
 })

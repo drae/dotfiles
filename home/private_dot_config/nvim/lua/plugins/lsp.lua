@@ -1,27 +1,28 @@
--- Mason
-
+-- Things not covered by the LazyVim extras in init.lua.
+-- Most languages should be added as an extra there instead of here.
 return {
-    "mason-org/mason.nvim",
-    opts = {
-        ensure_installed = {
-            -- ansible
-            "ansible-language-server",
-            "ansible-lint",
-            -- astro
-            "astro-language-server",
-            -- lua (stylua comes from LazyVim's defaults - listing it again makes LazyVim
-            -- install it twice on a fresh machine: "Package is already installing")
-            "lua-language-server",
-            -- markdown
-            "markdownlint-cli2",
-            -- python
-            "pyright",
-            "ruff",
-            -- shell (shfmt comes from LazyVim's defaults, see above)
-            "shellcheck",
-            -- typescript/javascript (html/css/web/etc.)
-            "typescript-language-server",
-            "prettierd",
+    -- shell scripts (lots of these in the dotfiles): bash-language-server runs
+    -- shellcheck for diagnostics; shfmt formatting comes from LazyVim's defaults
+    {
+        "neovim/nvim-lspconfig",
+        opts = {
+            servers = {
+                bashls = {},
+                -- marksman (markdown, from the markdown extra) is .NET and crashes at startup
+                -- without libicu; it doesn't need globalization, so run it in invariant mode
+                -- rather than depending on a system package
+                marksman = {
+                    cmd_env = { DOTNET_SYSTEM_GLOBALIZATION_INVARIANT = "1" },
+                },
+            },
+        },
+    },
+    {
+        "mason-org/mason.nvim",
+        opts = {
+            ensure_installed = {
+                "shellcheck",
+            },
         },
     },
 }
