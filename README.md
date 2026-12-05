@@ -1,5 +1,5 @@
-1. Copy the age identity (from the password manager) to `~/.config/chezmoi/key.txt` (`chmod 600`).
-   Without it, encrypted files (SSH keys) are skipped.
+1. Copy the age identity (OneDrive: `Authentication/age/key.txt`) to `~/.config/chezmoi/key.txt` (`chmod 600`).
+   On WSL the bootstrap does this automatically. Without it, encrypted files (SSH keys) are skipped.
 2. Run:
 
    ```sh
