@@ -65,12 +65,19 @@ main() {
         fi
     fi
 
+    # First run: clone + generate config + apply. Re-run (checkout already there): `init` would NOT pull,
+    # so re-running the bootstrap after pushing a fix would keep applying the stale checkout - update instead.
+    local -a cmd=("$chezmoi" init --apply "${DOTFILES_REPO_URL}")
+    if [ -d "$HOME/.local/share/chezmoi/.git" ]; then
+        cmd=("$chezmoi" update --init)
+    fi
+
     # exec: replace this process with chezmoi. Under `curl | bash` stdin is the (now spent) pipe, so
     # give chezmoi and its scripts the terminal instead when there is one, for any prompts.
     if [ -t 1 ] && { : </dev/tty; } 2>/dev/null; then
-        exec "$chezmoi" init --apply "${DOTFILES_REPO_URL}" </dev/tty
+        exec "${cmd[@]}" </dev/tty
     fi
-    exec "$chezmoi" init --apply "${DOTFILES_REPO_URL}"
+    exec "${cmd[@]}"
 }
 
 main "$@"
