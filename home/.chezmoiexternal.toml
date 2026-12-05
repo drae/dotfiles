@@ -1,0 +1,9 @@
+# Alacritty themes straight from upstream rather than vendored (~160 files) in this repo.
+# Only the theme .toml files are extracted (the repo is ~40MB of preview images).
+[".config/alacritty/themes"]
+    type = "archive"
+    url = "https://github.com/alacritty/alacritty-theme/archive/refs/heads/master.tar.gz"
+    exact = true
+    stripComponents = 1
+    include = ["*/themes", "*/themes/*.toml", "*/LICENSE"]
+    refreshPeriod = "720h"

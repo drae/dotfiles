@@ -8,7 +8,6 @@ carapace = '1.8.5'
 cargo-binstall ='1.29.0'
 chezmoi = '2.74.2'
 cloudflared = '2026.12.0'
-direnv = '2.38.2'
 doggo = '1.4.2'
 fastfetch = '2.72.0'
 fd = '10.5.2'
@@ -39,7 +38,7 @@ yq = '4.54.3'
 always_keep_install = false  # deleted on failure by default
 
 verbose = false     # set to true to see full installation output, see `MISE_VERBOSE`
-jobs = 4            # number of plugins or runtimes to install in parallel. The default is `4`.
+jobs = 4
 raw = false         # set to true to directly pipe plugins to stdin/stdout/stderr
 
 experimental = true # enable experimental features

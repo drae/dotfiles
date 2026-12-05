@@ -2,7 +2,7 @@
 #!/usr/bin/env bash
 # ---------------------------------------------------------------------------------------------------------------------
 # Install mise packages
-# mise/config.toml hash: {{ include "private_dot_config/mise/config.toml" | sha256sum }}
+# mise/config.toml hash: {{ include (joinPath .chezmoi.workingTree "mise/config.toml") | sha256sum }}
 # ---------------------------------------------------------------------------------------------------------------------
 
 set -euo pipefail

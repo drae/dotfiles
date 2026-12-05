@@ -4,8 +4,8 @@ max-cache-ttl 34560000
   {{if (.chezmoi.kernel.osrelease | lower | contains "microsoft")}}
 pinentry-program {{ .chezmoi.homeDir }}/.gnupg/pinentry.exe
   {{- end }}
-{{- else if eq .chezmoi.os "darwin" -}}
+{{- else if eq .chezmoi.os "darwin" }}
 enable-ssh-support
-pinentry-program $(brew --prefix)/bin/pinentry-mac
-{{- else -}}
-{{- end}}
+{{- /* gpg doesn't expand $(...) - the path must be literal. Apple Silicon vs Intel Homebrew prefix */}}
+pinentry-program {{ if eq .chezmoi.arch "arm64" }}/opt/homebrew{{ else }}/usr/local{{ end }}/bin/pinentry-mac
+{{- end }}

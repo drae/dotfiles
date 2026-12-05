@@ -1,0 +1,33 @@
+{{- if eq .chezmoi.os "darwin" -}}
+{{- $brewPrefix := "/usr/local" -}}
+{{- if eq .chezmoi.arch "arm64" -}}
+{{-   $brewPrefix = "/opt/homebrew" -}}
+{{- end -}}
+#!/bin/bash
+# macOS packages: Homebrew + a Brewfile. CLI dev tools mostly come from mise; this is the macOS-native
+# remainder. UNTESTED on real hardware - written for parity with the Linux package script.
+
+set -euo pipefail
+
+# Homebrew (its installer also pulls in the Xcode Command Line Tools, which provide git/make/clang)
+if [ ! -x "{{ $brewPrefix }}/bin/brew" ]; then
+  echo "Installing Homebrew..."
+  NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+fi
+eval "$({{ $brewPrefix }}/bin/brew shellenv)"
+
+# Brewfile inline, so editing it changes this script and run_onchange re-runs it.
+# Not fatal: one bad entry shouldn't stop the rest of `chezmoi apply` (mise install etc.)
+brew bundle --file=- <<'BREWFILE' || echo "WARNING: brew bundle reported failures (see above)" >&2
+brew "gnupg"
+brew "pinentry-mac"   # gpg-agent.conf points at this
+brew "git-lfs"
+brew "protobuf"
+brew "tmux"
+
+cask "font-monaspace" # alacritty.toml uses Monaspace Neon/Krypton
+
+# alacritty: the Homebrew cask was disabled 2026-09-01 (unsigned, fails Gatekeeper).
+# Alternatives: download the .dmg from GitHub releases, or `cargo install alacritty` (no .app bundle).
+BREWFILE
+{{ end -}}

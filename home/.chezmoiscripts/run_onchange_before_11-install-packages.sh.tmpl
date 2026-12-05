@@ -1,33 +1,52 @@
-{{ if (and (eq .chezmoi.os "linux") (eq .chezmoi.osRelease.id "debian" "ubuntu" "raspbian")) -}}
+{{- /* Distro family from /etc/os-release: ID, or ID_LIKE for derivatives (Mint/Pop -> debian,
+       CachyOS/EndeavourOS/Manjaro -> arch, Nobara -> fedora). Plain Arch has no ID_LIKE. */ -}}
+{{- $osr := dict -}}
+{{- if eq .chezmoi.os "linux" -}}
+{{-   $osr = .chezmoi.osRelease -}}
+{{- end -}}
+{{- $id := get $osr "id" | default "" -}}
+{{- $like := get $osr "idLike" | default "" -}}
+{{- $family := "" -}}
+{{- if or (has $id (list "debian" "ubuntu" "raspbian")) (contains "debian" $like) (contains "ubuntu" $like) -}}
+{{-   $family = "debian" -}}
+{{- else if or (eq $id "arch") (contains "arch" $like) -}}
+{{-   $family = "arch" -}}
+{{- else if or (eq $id "fedora") (contains "fedora" $like) -}}
+{{-   $family = "fedora" -}}
+{{- end -}}
 
-{{ $packages := list
-    "build-essential"
-    "ca-certificates"
-    "curl"
-    "git"
-    "git-lfs"
-    "protobuf-compiler"
-    "software-properties-common"
-    "tmux"
-    "unzip"
-    "wget"
-    "zsh"
- -}}
+{{- /* Same tools everywhere; only the names differ per distro */ -}}
+{{- $common := list "ca-certificates" "curl" "git" "git-lfs" "tmux" "unzip" "wget" "zsh" -}}
+{{- $packages := dict
+      "debian" (concat $common (list "build-essential" "protobuf-compiler" "software-properties-common"))
+      "arch"   (concat $common (list "base-devel" "protobuf"))
+      "fedora" (concat $common (list "@development-tools" "protobuf-compiler"))
+-}}
 
-{{ $sudo := "sudo " -}}
-{{ if eq .chezmoi.username "root" -}}
-{{   $sudo = "" -}}
-{{ end -}}
+{{- $sudo := "sudo " -}}
+{{- if eq .chezmoi.username "root" -}}
+{{-   $sudo = "" -}}
+{{- end -}}
 
+{{- if $family -}}
 #!/bin/bash
+# distro family: {{ $family }} (ID={{ $id }}{{ if $like }}, ID_LIKE={{ $like }}{{ end }})
 
 set -eufo pipefail
 
-# Add Fish shell ppa
-#{{ $sudo }}add-apt-repository ppa:fish-shell/release-4 -y
-# Update package list
+{{ if eq $family "debian" -}}
 {{ $sudo }}apt-get update
-# Do the install
-{{ $sudo }}apt install -y {{ $packages | join " " }}
-
+{{ $sudo }}apt-get install -y {{ get $packages "debian" | join " " }}
+{{- else if eq $family "arch" -}}
+# -Syu rather than -Sy: installing after a bare database refresh is a partial upgrade, which Arch doesn't support
+{{ $sudo }}pacman -Syu --needed --noconfirm {{ get $packages "arch" | join " " }}
+{{- else if eq $family "fedora" -}}
+if ! command -v dnf >/dev/null; then
+  echo "No dnf (immutable Fedora variant, e.g. Silverblue/Bazzite?) - skipping package install" >&2
+  exit 0
+fi
+{{ $sudo }}dnf install -y {{ get $packages "fedora" | join " " }}
+# chsh lives in a separate package on (some) Fedora releases
+command -v chsh >/dev/null || {{ $sudo }}dnf install -y util-linux-user
+{{- end }}
 {{ end -}}

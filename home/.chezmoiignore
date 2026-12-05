@@ -7,3 +7,8 @@ README.md
 .ssh/id_ed25519
 .ssh/id_ed25519.pub
 {{ end }}
+
+{{- /* Windows pinentry is only useful under WSL */}}
+{{ if not (and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft")) }}
+.gnupg/pinentry.exe
+{{ end }}

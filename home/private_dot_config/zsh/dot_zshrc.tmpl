@@ -117,8 +117,7 @@ zstyle ':fzf-tab:*' switch-group ',' '.'
 # other app hooks
 #
 
-# direnv
-eval "$(direnv hook zsh)"
+# (direnv removed: per-directory env/venvs come from mise's [env] - see `_.python.venv`)
 
 
 #
@@ -132,7 +131,16 @@ eval "$(direnv hook zsh)"
   alias ls='ls -Gh'
 {{ end }}
 
+# asi: fuzzy-pick a package to install, with whatever package manager this machine has
+{{ if lookPath "apt-cache" -}}
 alias asi='apt-cache pkgnames | fzf --header "[apt:install]" | xargs -d " " -- sudo apt-get install'
+{{- else if lookPath "pacman" -}}
+alias asi='pacman -Slq | fzf --multi --header "[pacman:install]" | xargs -ro sudo pacman -S --needed'
+{{- else if lookPath "dnf" -}}
+alias asi='dnf repoquery --qf "%{name}\n" -q 2>/dev/null | sort -u | fzf --multi --header "[dnf:install]" | xargs -ro sudo dnf install'
+{{- else if lookPath "brew" -}}
+alias asi='brew formulae | fzf --multi --header "[brew:install]" | xargs -o brew install'
+{{- end }}
 alias grep='grep  --color=auto --exclude-dir={.bzr,CVS,.git,.hg,.svn}'
 alias k='kubectl'
 alias vi='nvim'
