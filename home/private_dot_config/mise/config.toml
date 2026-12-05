@@ -1,7 +1,7 @@
 [tools]
 age = '1.4.0'
 ansible-core = '2.22.1'
-aws = '2.40.4'
+aws = '2.43.3'
 bat = '0.27.0'
 btop = '1.4.8'
 cargo-binstall = '1.29.0'
