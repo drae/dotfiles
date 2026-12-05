@@ -22,12 +22,8 @@ setopt vi
 
 
 #
-# fpath / compinit
+# compinit (fzf-tab must load after a compinit; zinit's turbo zicompinit below runs the final one)
 #
-fpath=(
-    $HOME/.local/share/zsh/completions
-    $fpath
-)
 autoload -Uz compinit
 compinit
 
@@ -73,6 +69,16 @@ zinit wait lucid for \
     zsh-users/zsh-completions \
   atload"!_zsh_autosuggest_start" \
     zsh-users/zsh-autosuggestions
+
+# carapace: completions for ~1000 CLIs, resolved at <Tab> time - so mise's per-project tools
+# (kubectl, helm, talosctl...) complete inside their project, with no generated files to go stale.
+# Loaded after the turbo zicompinit above (compdefs registered before a compinit get wiped).
+# Bridges: fall back to a command's native zsh/bash completion when carapace has no completer.
+export CARAPACE_BRIDGES='zsh,bash'
+zinit wait lucid for \
+  id-as"carapace" has"carapace" nocompile \
+  atload'source <(carapace _carapace zsh)' \
+    zdharma-continuum/null
 
 # Up/down arrow search for substrings in history
 zinit light zsh-users/zsh-history-substring-search
