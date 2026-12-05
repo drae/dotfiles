@@ -1,0 +1,14 @@
+{{ if (eq .chezmoi.os "linux" "darwin") -}}
+#!/bin/bash
+# Claude Code via Anthropic's native installer (~/.local/bin/claude). Only if missing:
+# after that it keeps itself up to date, so it deliberately isn't pinned in mise.
+
+set -euo pipefail
+
+export PATH="$HOME/.local/bin:$PATH"
+
+if ! command -v claude >/dev/null; then
+  echo "Installing Claude Code..."
+  curl -fsSL https://claude.ai/install.sh | bash
+fi
+{{ end -}}

@@ -1,0 +1,68 @@
+{
+  "enabledPlugins": {
+    "effortless@effortless": true,
+    "pfd-generator@chem-mfg-skills": true,
+    "lua-lsp@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "effortless": {
+      "source": {
+        "source": "github",
+        "repo": "HeyCubit/effortless"
+      }
+    },
+    "chem-mfg-skills": {
+      "source": {
+        "source": "github",
+        "repo": "ScottDuncanAI/claude-manufacturing-skills"
+      }
+    }
+  },
+  "advisorModel": "opus",
+  "tui": "fullscreen",
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Bash(talosctl get members:*) in this repo",
+      "Bash(flux get:*) in this repo"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Bash(talosctl reset:*)",
+      "Bash(talosctl upgrade:*)",
+      "kubectl delete -n flux-system / -n actions-runner-system (shared cluster namespaces)"
+    ],
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: Public — drae/k8s-home-ops (github.com)",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: Doppler, Infisical, and SOPS are used for secrets in this repo (per README and CLI usage) — secrets remain sensitive data regardless of tool",
+      "**Default / protected branches**: Default branch is `main`; no rulesets or protected branches listed via gh — treat `main` as unprotected at the platform level, exercise caution with force-pushes/history rewrites regardless",
+      "**CI/CD deploy targets**: GitHub Actions (.github/workflows) and Flux (GitOps) deploy into this cluster from this repo",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine with open internet",
+      "**Source control**: The trusted repo (drae/k8s-home-ops) and its origin remote only — this is a public repo, so only this repo's own work belongs in it; secrets and sensitive data are never cleared into it by virtue of being public",
+      "**Trusted internal domains**: starstreak.net (home-lab subdomains observed: kromgo.starstreak.net, dozzle-apollo.starstreak.net, dozzle-gravity.starstreak.net, sabnzbd.starstreak.net) — personal home-lab domain, scope to this repo's cluster",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: Cluster-internal hosts observed in usage: 10.1.10.1, 10.1.10.10, 10.1.10.98 (home network); radarr.downloads.svc.cluster.local, sonarr.downloads.svc.cluster.local (in-cluster services); ghcr.io (container registry)",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: infrastructure/talos/darkstar/talsecret.yaml, kubernetes/darkstar/.bootstrap/resources.yaml.j2, and any .env / *.key files (per .gitignore patterns) — treat as credential-bearing; share only with the repo owner",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment (none observed in this repo's namespaces, which use flux-system, actions-runner-system, observability, downloads, media, monitoring)",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment; Talos node/cluster config (infrastructure/talos/darkstar) warrants extra care as it governs node lifecycle",
+      "### User-specific",
+      "**Primary use of Claude Code**: home-lab/homelab Kubernetes GitOps administration (Talos + Flux) in this repo",
+      "**Trusted repo**: drae/k8s-home-ops (github.com/drae/k8s-home-ops), public visibility — working directory /home/paul/git/drae/k8s-home-ops",
+      "**Org-specific CLiS**: kubectl, talosctl, flux, helmfile, task, infisical, doppler, sops, chezmoi, mise, op, gh — routine under this repo's working tree",
+      "routine under /home/paul/git/drae/k8s-home-ops/ prefix"
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "mcp__ha-mcp__ha_manage_hacs"
+    ]
+  }
+}

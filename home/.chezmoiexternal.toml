@@ -7,3 +7,13 @@
     stripComponents = 1
     include = ["*/themes", "*/themes/*.toml", "*/LICENSE"]
     refreshPeriod = "720h"
+
+# Cloudflare's security-audit Claude Code skill, straight from upstream (replaces the `npx skills` install
+# that symlinked it from ~/.agents). Only the skill folder is extracted.
+[".claude/skills/security-audit"]
+    type = "archive"
+    url = "https://github.com/cloudflare/security-audit-skill/archive/refs/heads/main.tar.gz"
+    exact = true
+    stripComponents = 3
+    include = ["*/skills", "*/skills/security-audit", "*/skills/security-audit/**"]
+    refreshPeriod = "720h"
