@@ -12,10 +12,21 @@ if [ ! -f "$AGE_KEY" ] && grep -qi microsoft /proc/sys/kernel/osrelease 2>/dev/n
     onedrive_key="${win_home:-/mnt/c/Users/$USER}/OneDrive/Authentication/age/key.txt"
     if [ -f "$onedrive_key" ]; then
         mkdir -p "$(dirname "$AGE_KEY")"
-        # install: copies with 0600 from the start (no window where the key is world-readable)
-        if install -m 600 "$onedrive_key" "$AGE_KEY"; then
+        (
+            umask 077 # set before the redirect below creates the file, so it's 0600 from the start
+            if [ -r "$onedrive_key" ]; then
+                cat "$onedrive_key"
+            else
+                # Unreadable from Linux: e.g. /mnt/c over virtiofs shows WSL metadata stored on the file
+                # as root:root 0600. Read it as the Windows user instead (Windows ACLs allow it).
+                cmd.exe /C type "$(wslpath -w "$onedrive_key")" 2>/dev/null | tr -d '\r'
+            fi >"$AGE_KEY.tmp" 2>/dev/null
+        ) || true
+        if grep -q '^AGE-SECRET-KEY-' "$AGE_KEY.tmp" 2>/dev/null; then
+            mv "$AGE_KEY.tmp" "$AGE_KEY"
             echo "Copied age key from OneDrive ($onedrive_key)"
         else
+            rm -f "$AGE_KEY.tmp"
             echo "WARNING: couldn't read $onedrive_key - is OneDrive running/synced?" >&2
         fi
     fi
