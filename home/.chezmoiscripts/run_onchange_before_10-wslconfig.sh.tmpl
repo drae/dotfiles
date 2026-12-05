@@ -4,8 +4,6 @@
 
 set -Eeuo pipefail
 
-export WINHOME=$(wslpath $(cmd.exe /C "echo %USERPROFILE%" </dev/null 2>/dev/null | tr -d '\r'))
-
 sudo tee /etc/wsl.conf >/dev/null << EOF
 [boot]
 systemd=true
@@ -15,7 +13,23 @@ enabled = true
 options = "metadata,umask=22,fmask=11"
 EOF
 
-tee $WINHOME/.wslconfig >/dev/null << EOF
+# Windows profile dir via WSL interop. This can fail - classically inside a tmux session that outlived
+# the terminal it was started from (stale WSL_INTEROP) - so check the result rather than feeding an
+# empty/garbage path to wslpath and tee.
+winprofile="$(cmd.exe /C "echo %USERPROFILE%" </dev/null 2>/dev/null | tr -d '\r' || true)"
+winhome=""
+if [[ "$winprofile" == [A-Za-z]:\\* ]]; then
+  winhome="$(wslpath "$winprofile" 2>/dev/null || true)"
+fi
+if [[ -z "$winhome" || ! -d "$winhome" ]]; then
+  # Warn, don't fail: a failing before-script would abort the entire apply for the sake of one file
+  echo "WARNING: couldn't reach Windows (cmd.exe/WSL interop) - .wslconfig NOT updated." >&2
+  echo "         From a fresh terminal (not an old tmux session), re-run just this script:" >&2
+  echo "         chezmoi execute-template < \"\$(chezmoi source-path)/.chezmoiscripts/run_onchange_before_10-wslconfig.sh.tmpl\" | bash" >&2
+  exit 0
+fi
+
+tee "$winhome/.wslconfig" >/dev/null << EOF
 [experimental]
 autoMemoryReclaim=gradual
 sparseVhd=true
