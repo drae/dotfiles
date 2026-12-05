@@ -2,3 +2,8 @@ README.md
 .zcompdump
 .tool-versions
 .archive
+{{- /* No age key yet (fresh machine): skip encrypted files rather than fail the whole apply */}}
+{{ if not (stat (joinPath .chezmoi.homeDir ".config/chezmoi/key.txt")) }}
+.ssh/id_ed25519
+.ssh/id_ed25519.pub
+{{ end }}

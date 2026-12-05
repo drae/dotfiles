@@ -1,10 +1,30 @@
-#!/usr/bin/env bash
 {{ if (eq .chezmoi.os "linux" "darwin") -}}
+#!/usr/bin/env bash
 # ---------------------------------------------------------------------------------------------------------------------
 # Install mise packages
 # mise/config.toml hash: {{ include "private_dot_config/mise/config.toml" | sha256sum }}
 # ---------------------------------------------------------------------------------------------------------------------
 
-mise install -y
+set -euo pipefail
 
-{{- end }}
+# Fresh machine: the bootstrap shell's PATH predates ~/.local/bin existing
+export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
+
+{{ if and (stat (joinPath .chezmoi.sourceDir ".github-token.age")) (stat (joinPath .chezmoi.homeDir ".config/chezmoi/key.txt")) -}}
+# Authenticated GitHub API = 5000 req/h instead of 60 (avoids rate-limit failures mid-install)
+export GITHUB_TOKEN={{ include ".github-token.age" | decrypt | trim | quote }}
+{{ end -}}
+
+# pypi: tools (ansible-core, yamllint) need python to exist first
+mise install -y python
+
+# Retry: any remaining transient failures (network, rate limit) usually clear on a second pass
+for attempt in 1 2 3; do
+  if mise install -y; then
+    exit 0
+  fi
+  echo "mise install failed (attempt ${attempt}/3), retrying in 30s..." >&2
+  sleep 30
+done
+exit 1
+{{ end -}}

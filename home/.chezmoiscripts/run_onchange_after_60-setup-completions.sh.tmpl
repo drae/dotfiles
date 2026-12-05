@@ -4,6 +4,9 @@
 
 set -e
 
+# Fresh machine: the bootstrap shell's PATH predates ~/.local/bin and the mise shims
+export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
+
 echo -e "\033[0;32m>>>>> Setup completions\033[0m"
 
 _path=$HOME/.local/share/zsh/completions
