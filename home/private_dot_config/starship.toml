@@ -1,5 +1,8 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
+# Default 30ms is too short for big/slow dirs, e.g. /mnt/c/Users/... over WSL's virtiofs
+scan_timeout = 100
+
 format = """
 [█](color_orange)\
 $os\
