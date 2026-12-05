@@ -9,17 +9,16 @@ return {
             "ansible-lint",
             -- astro
             "astro-language-server",
-            -- lua
+            -- lua (stylua comes from LazyVim's defaults - listing it again makes LazyVim
+            -- install it twice on a fresh machine: "Package is already installing")
             "lua-language-server",
-            "stylua",
             -- markdown
             "markdownlint-cli2",
             -- python
             "pyright",
             "ruff",
-            -- shell
+            -- shell (shfmt comes from LazyVim's defaults, see above)
             "shellcheck",
-            "shfmt",
             -- typescript/javascript (html/css/web/etc.)
             "typescript-language-server",
             "prettierd",

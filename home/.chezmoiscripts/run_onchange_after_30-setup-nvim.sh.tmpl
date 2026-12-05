@@ -2,11 +2,75 @@
 
 #!/usr/bin/env bash
 
-set -e
+set -euo pipefail
 
 # Fresh machine: the bootstrap shell's PATH predates ~/.local/bin and the mise shims
 export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
 
-nvim --headless "+Lazy! sync" +qa
+# Re-run when the mason tool list changes:
+# lsp.lua hash: {{ include "private_dot_config/nvim/lua/plugins/lsp.lua" | sha256sum }}
+
+# `+Lazy! sync` waits for plugins, but mason installs its tools asynchronously and a plain `+qa`
+# aborts them ("Neovim is exiting while packages are still installing"). This Lua installs whatever
+# from mason's ensure_installed list is missing and waits for it, with a stall timeout so one failing
+# package can't hang the apply.
+mason_wait="$(mktemp "${TMPDIR:-/tmp}/mason-wait.XXXXXX")" # (no --suffix: GNU-only, breaks on macOS)
+trap 'rm -f "$mason_wait"' EXIT
+cat >"$mason_wait" <<'LUA'
+local plugin = require("lazy.core.config").spec.plugins["mason.nvim"]
+if not plugin then return end
+-- Loading mason runs LazyVim's own ensure_installed, which can assert "Package is already installing"
+-- when installs are already underway - harmless, so don't let it abort this script.
+pcall(require("lazy").load, { plugins = { "mason.nvim" } })
+
+-- LazyVim.opts() gives the merged list (LazyVim's defaults + ours via opts_extend); plain lazy.nvim
+-- values() would only see our own spec's list
+local opts = (_G.LazyVim and LazyVim.opts("mason.nvim")) or require("lazy.core.plugin").values(plugin, "opts", false)
+local want = opts.ensure_installed or {}
+local reg = require("mason-registry")
+reg.refresh() -- no callback = blocking: fetches the package registry on a fresh machine
+
+-- NB: is_installed() only checks the package dir exists, which is created as soon as an install
+-- STARTS - so "done" means installed AND not still installing.
+local function installing(name) return reg.get_package(name):is_installing() end
+local function missing()
+  local out = {}
+  for _, name in ipairs(want) do
+    if reg.has_package(name) and (not reg.is_installed(name) or installing(name)) then
+      table.insert(out, name)
+    end
+  end
+  return out
+end
+
+-- Start anything missing that isn't already installing (LazyVim may have queued some itself)
+for _, name in ipairs(missing()) do
+  if not installing(name) then
+    print("mason: installing " .. name)
+    reg.get_package(name):install()
+  end
+end
+
+-- Wait until all are installed; give up if nothing has been installing for 60s (i.e. failures)
+local idle = 0
+vim.wait(20 * 60 * 1000, function()
+  local m = missing()
+  if #m == 0 then return true end
+  for _, name in ipairs(m) do
+    if installing(name) then idle = 0; return false end
+  end
+  idle = idle + 1
+  return idle >= 60
+end, 1000)
+
+local m = missing()
+if #m > 0 then
+  io.stderr:write("mason: failed to install: " .. table.concat(m, ", ") .. "\n")
+else
+  print("mason: all " .. #want .. " tools installed")
+end
+LUA
+
+nvim --headless "+Lazy! sync" "+luafile $mason_wait" +qa
 
 {{ end -}}
