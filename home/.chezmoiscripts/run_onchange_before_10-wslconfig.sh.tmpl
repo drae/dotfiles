@@ -4,7 +4,7 @@
 
 set -Eeuo pipefail
 
-export WINHOME=$(wslpath $(cmd.exe /C "echo %USERPROFILE%" 2>/dev/null | tr -d '\r'))
+export WINHOME=$(wslpath $(cmd.exe /C "echo %USERPROFILE%" </dev/null 2>/dev/null | tr -d '\r'))
 
 sudo tee /etc/wsl.conf >/dev/null << EOF
 [boot]
