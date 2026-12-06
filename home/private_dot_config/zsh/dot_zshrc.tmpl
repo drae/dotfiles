@@ -147,6 +147,15 @@ alias wget='wget --hsts-file="$XDG_CACHE_HOME/wget-hsts"'
 # Suffix aliases
 alias -s {yml,yaml,json,conf,ini,zsh}=nvim
 
+# czmerge: merge every open PR on the dotfiles repo, then pull + apply
+czmerge() {
+  local repo
+  repo=$(chezmoi git -- remote get-url origin) || return
+  gh pr list -R "$repo" --state open --json number -q '.[].number' |
+    xargs -r -I{} gh pr merge {} -R "$repo" --merge --delete-branch
+  chezmoi update
+}
+
 
 #
 # Bindings
