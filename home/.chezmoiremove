@@ -1,0 +1,13 @@
+# Targets chezmoi should delete from $HOME because their source was removed.
+# (chezmoi leaves a file behind when its source disappears - lazy.nvim would still load these.)
+
+# nvim cleanup: superseded by LazyVim defaults/extras
+.config/nvim/lua/plugins/cmp.lua
+.config/nvim/lua/plugins/treesitter.lua
+.config/nvim/lua/plugins/lualine.lua
+.config/nvim/lua/plugins/kubernetes.lua
+.config/nvim/lua/plugins/whichkey.lua
+.config/nvim/lua/plugins/minipairs.lua
+.config/nvim/lua/plugins/gitsigns.lua
+.config/nvim/lua/plugins/multiple-cusors.lua
+.config/nvim/lua/plugins/gruvbox..lua
