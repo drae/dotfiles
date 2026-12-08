@@ -15,8 +15,8 @@ export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
 export GITHUB_TOKEN={{ include ".github-token.age" | decrypt | trim | quote }}
 {{ end -}}
 
-# pypi: tools (ansible-core, yamllint) need python to exist first
-mise install -y python
+# pypi: tools (ansible-core, yamllint) need python to exist first; a missing prebuilt must not block the rest
+mise install -y python || echo "python install failed, continuing" >&2
 
 # Retry: any remaining transient failures (network, rate limit) usually clear on a second pass
 for attempt in 1 2 3; do
