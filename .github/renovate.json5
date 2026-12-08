@@ -11,6 +11,22 @@
   baseBranchPatterns: [
     'main',
   ],
+  packageRules: [
+    {
+      description: [
+        'Wait for prebuilt runtimes (python-build-standalone etc.) before bumping',
+      ],
+      matchManagers: [
+        'mise',
+      ],
+      matchDepNames: [
+        'python',
+        'nodejs',
+        'ruby',
+      ],
+      minimumReleaseAge: '3 days',
+    },
+  ],
   customManagers: [
     {
       customType: 'regex',
