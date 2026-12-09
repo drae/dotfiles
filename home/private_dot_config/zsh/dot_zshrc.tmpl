@@ -153,7 +153,18 @@ czmerge() {
   repo=$(chezmoi git -- remote get-url origin) || return
   gh pr list -R "$repo" --state open --json number -q '.[].number' |
     xargs -r -I{} gh pr merge {} -R "$repo" --merge --delete-branch
-  chezmoi update
+  # chezmoi update pulls the *current* branch; if the source repo was left on a
+  # feature branch whose remote was just deleted, the pull fails. Go back to main.
+  local branch
+  branch=$(chezmoi git -- branch --show-current)
+  if [[ -n $branch && $branch != main ]]; then
+    print -u2 "czmerge: source repo on '$branch', switching to main"
+    chezmoi git -- switch main || return
+  fi
+  chezmoi update || return
+  # tidy up the old branch if it's now merged (-d refuses otherwise)
+  [[ -n $branch && $branch != main ]] && chezmoi git -- branch -d "$branch" 2>/dev/null
+  return 0
 }
 
 
