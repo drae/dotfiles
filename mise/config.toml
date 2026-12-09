@@ -1,7 +1,7 @@
 [tools]
 age = '1.4.0'
 ansible-core = '2.22.1'
-atuin = '18.26.0'
+atuin = '18.27.0'
 aws = '2.43.4'
 bat = '0.27.0'
 btop = '1.4.8'
