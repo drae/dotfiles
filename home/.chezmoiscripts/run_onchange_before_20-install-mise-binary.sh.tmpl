@@ -6,7 +6,7 @@ set -eufo pipefail
 # Pinned mise version, bumped by Renovate. As a run_onchange script, a bump re-runs this on every
 # machine at the next `chezmoi apply`. mise.run picks the right OS/arch, installs to ~/.local/bin/mise.
 # renovate: datasource=github-releases depName=jdx/mise
-MISE_VERSION="2026.12.5"
+MISE_VERSION="2026.12.6"
 
 installed="$("$HOME/.local/bin/mise" --version 2>/dev/null | awk '{print $1}' || true)"
 if [ "$installed" != "$MISE_VERSION" ]; then
