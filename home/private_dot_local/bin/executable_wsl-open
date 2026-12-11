@@ -1,0 +1,9 @@
+#!/bin/sh
+# Open URLs/files with the Windows default handler from WSL
+for arg; do
+  case $arg in
+    *://*|mailto:*) target=$arg ;;
+    *) if [ -e "$arg" ]; then target=$(wslpath -w "$arg"); else target=$arg; fi ;;
+  esac
+  /mnt/c/Windows/System32/rundll32.exe url.dll,FileProtocolHandler "$target"
+done

@@ -11,4 +11,6 @@ README.md
 {{- /* Windows pinentry is only useful under WSL */}}
 {{ if not (and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft")) }}
 .gnupg/pinentry.exe
+.local/bin/wsl-open
+.local/bin/xdg-open
 {{ end }}
