@@ -9,10 +9,11 @@
     refreshPeriod = "720h"
 
 # Cloudflare's security-audit Claude Code skill, straight from upstream (replaces the `npx skills` install
-# that symlinked it from ~/.agents). Only the skill folder is extracted.
+# that symlinked it from ~/.agents). Only the skill folder is extracted. Pinned to a commit so new
+# instructions are reviewed before they land; bump the SHA to update.
 [".claude/skills/security-audit"]
     type = "archive"
-    url = "https://github.com/cloudflare/security-audit-skill/archive/refs/heads/main.tar.gz"
+    url = "https://github.com/cloudflare/security-audit-skill/archive/20cefc6fe0b31f8070fb4edc0ec41a7c47bc51f4.tar.gz"
     exact = true
     stripComponents = 3
     include = ["*/skills", "*/skills/security-audit", "*/skills/security-audit/**"]

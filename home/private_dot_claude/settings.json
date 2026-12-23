@@ -61,7 +61,7 @@
     ]
   },
   "permissions": {
-    "allow": [
+    "ask": [
       "mcp__ha-mcp__ha_manage_hacs"
     ]
   }
