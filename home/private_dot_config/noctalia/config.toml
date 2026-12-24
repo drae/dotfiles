@@ -143,10 +143,14 @@ length = 20
 [widget.volume]
 show_label = false
 
+# The owl is drawn taller than the other icons
+[widget.control-center]
+scale = 0.9
+
 [widget.hass]
 type = "custom_button"
 glyph = "smart-home"
-custom_image = "~/.config/noctalia/icons/home-assistant.svg"
+custom_image = "~/.config/noctalia/icons/home-assistant-logo.svg"
 tooltip = "Home Assistant"
 
 [widget.hass.actions]
