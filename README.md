@@ -18,7 +18,7 @@ Not in the repo, so restore by hand on a new machine:
 
 - **Fonts:** copy Poiret One, Roboto Light and Code Bold from the Rainmeter skins in OneDrive to `~/.local/share/fonts`.
 - **Wallpaper:** comes from OneDrive (`Pictures/Backgrounds`).
-- **Apps:** `pacman -S discord ghostty ghostty-nautilus xdg-terminal-exec papirus-icon-theme qt5ct qt6ct yazi resvg`.
+- **Apps:** `pacman -S discord ghostty ghostty-nautilus xdg-terminal-exec papirus-icon-theme qt5ct qt6ct yazi resvg gst-plugins-good`.
 - **Home Assistant window (`Mod+A`):** a small Rust app, `hass-dashboard`. Build it from its own repo, and put the
   dashboard address in `~/.config/hass-dashboard-url`.
 - **Icons:** run `~/.local/share/icon-setup/papirus-gruvbox.sh`, then
