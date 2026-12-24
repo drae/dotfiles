@@ -185,61 +185,61 @@ settings = { album_art_background = true, hide_when_no_media = true, background_
 type = "drae/squares:tile"
 output = "DP-2"
 cx = 2136.0
-cy = 1346.0
+cy = 1391.0
 settings = { stat = "gpu", background = false }
 
 [desktop_widgets.widget.sq_cpu]
 type = "drae/squares:tile"
 output = "DP-2"
 cx = 2211.0
-cy = 1346.0
+cy = 1391.0
 settings = { stat = "cpu", background = false }
 
 [desktop_widgets.widget.sq_ram]
 type = "drae/squares:tile"
 output = "DP-2"
 cx = 2286.0
-cy = 1346.0
+cy = 1391.0
 settings = { stat = "ram", background = false }
 
 [desktop_widgets.widget.sq_coolant]
 type = "drae/squares:tile"
 output = "DP-2"
 cx = 2361.0
-cy = 1346.0
+cy = 1391.0
 settings = { stat = "coolant", background = false }
 
 [desktop_widgets.widget.sq_cpu_temp]
 type = "drae/squares:tile"
 output = "DP-2"
 cx = 2436.0
-cy = 1346.0
+cy = 1391.0
 settings = { stat = "cpu_temp", background = false }
 
 [desktop_widgets.widget.sq_cpu_power]
 type = "drae/squares:tile"
 output = "DP-2"
 cx = 2511.0
-cy = 1346.0
+cy = 1391.0
 settings = { stat = "cpu_power", background = false }
 
 [desktop_widgets.widget.sq_gpu_power]
 type = "drae/squares:tile"
 output = "DP-2"
 cx = 2511.0
-cy = 1271.0
+cy = 1316.0
 settings = { stat = "gpu_power", background = false }
 
 [desktop_widgets.widget.sq_gpu_temp]
 type = "drae/squares:tile"
 output = "DP-2"
 cx = 2511.0
-cy = 1196.0
+cy = 1241.0
 settings = { stat = "gpu_temp", background = false }
 
 [desktop_widgets.widget.sq_pump_power]
 type = "drae/squares:tile"
 output = "DP-2"
 cx = 2511.0
-cy = 1121.0
+cy = 1166.0
 settings = { stat = "pump_power", background = false }
