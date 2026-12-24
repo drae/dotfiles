@@ -19,6 +19,7 @@ setopt listpacked
 setopt automenu
 unsetopt BEEP
 bindkey -e                    # without this, EDITOR=nvim puts zsh in vi mode
+zle_highlight=(paste:none)    # pasted text is otherwise shown in reverse, which hides the cursor
 
 
 #
