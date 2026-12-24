@@ -51,6 +51,12 @@
         open-maximized true
     }
 
+    // VS Code: full width, with the bar still visible
+    window-rule {
+        match app-id="^com.microsoft.VSCode$"
+        open-maximized true
+    }
+
     // Home Assistant dashboard (hass-dashboard app): sits over the right-hand side
     window-rule {
         match app-id="^io.github.drae.HassDashboard$"
