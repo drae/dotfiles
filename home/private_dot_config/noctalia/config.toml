@@ -129,7 +129,7 @@ command = "niri msg action toggle-overview"
 
 [hot_corners.top_right]
 action = "command"
-command = "noctalia msg panel-toggle control-center"
+command = "noctalia msg panel-toggle drae/keybinds:sheet"
 
 [widget.media]
 hide_when_no_media = true
@@ -150,7 +150,7 @@ timeout = 2400.0
 # Desktop widgets, after the "Drae" Rainmeter layout on a 2560x1440 screen:
 # Lampo clock at top centre, Encoded-style tiles at bottom right.
 [plugins]
-enabled = ["drae/squares"]
+enabled = ["drae/squares", "drae/keybinds"]
 
 [desktop_widgets]
 enabled = true
