@@ -146,6 +146,7 @@ show_label = false
 [widget.hass]
 type = "custom_button"
 glyph = "smart-home"
+icon_color = "#18bcf2" # Home Assistant blue
 tooltip = "Home Assistant"
 
 [widget.hass.actions]
