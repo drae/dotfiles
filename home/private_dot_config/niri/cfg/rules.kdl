@@ -1,8 +1,3 @@
-    window-rule {
-        geometry-corner-radius 20 // Set every window radius to 20
-        clip-to-geometry true
-    }
-
      // if you use steam you will probably like these
     window-rule {
         match app-id="^steam$"

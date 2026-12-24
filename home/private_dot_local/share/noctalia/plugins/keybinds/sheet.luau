@@ -110,7 +110,7 @@ end
 
 local function cap(key, text)
   return ui.row({ key = key, paddingH = 7, height = 22, minWidth = 24, align = "center", justify = "center",
-    fill = "surface_container_highest", radius = 6, border = "outline_variant", borderWidth = 1 }, {
+    fill = "surface_container_highest", border = "outline_variant", borderWidth = 1 }, {
     ui.label({ text = text, fontSize = 11, fontWeight = "medium", maxLines = 1 }),
   })
 end

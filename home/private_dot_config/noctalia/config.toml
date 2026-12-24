@@ -2,6 +2,7 @@
 # widget editor are saved to ~/.local/state/noctalia/settings.toml and win over this.
 
 [shell]
+corner_radius_scale = 0.0 # square everywhere, like the windows; 1.0 for rounded
 polkit_agent = true
 setup_wizard_enabled = false
 font_family = "Open Sans"
@@ -95,12 +96,12 @@ enabled = false
 
 [bar.default]
 position = "top"
-margin_ends = 12
-margin_edge = 8
-radius = 14
+margin_ends = 0
+margin_edge = 0
+radius = 0
 thickness = 36
 background_opacity = 0.5
-border_width = 1.0
+border_width = 0.0
 start = ["launcher", "media"]
 center = ["workspaces"]
 end = ["tray", "volume", "notifications", "control-center", "date", "clock"]
@@ -109,6 +110,7 @@ end = ["tray", "volume", "notifications", "control-center", "date", "clock"]
 # Top layer, so it stays out of fullscreen games.
 [dock]
 enabled = true
+radius = 0
 smart_auto_hide = true
 auto_hide_reveal_delay_ms = 100
 reserve_space = false
