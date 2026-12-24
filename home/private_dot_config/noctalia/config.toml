@@ -45,6 +45,52 @@ directory = "~/Onedrive/Pictures/Backgrounds"
 [wallpaper.default]
 path = "~/Onedrive/Pictures/Backgrounds/vladstudio/vladstudio_merry_xmas_moon_wallpaper.jpg"
 
+# Blurred wallpaper for niri's overview (placed there by niri/cfg/glass.kdl)
+[backdrop]
+enabled = true
+blur_intensity = 0.6
+tint_intensity = 0.35
+
+# Same clock as the desktop, larger
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = ["clock", "date", "lockscreen-login-box@DP-2"]
+
+[lockscreen_widgets.widget.clock]
+type = "clock"
+output = "DP-2"
+cx = 1280.0
+cy = 330.0
+box_width = 920.0
+box_height = 300.0
+placement_width = 2560.0
+placement_height = 1440.0
+
+[lockscreen_widgets.widget.clock.settings]
+background = false
+center_text = true
+color = "#ffffff"
+font_family = "Poiret One"
+format = "{:%H:%M}"
+
+[lockscreen_widgets.widget.date]
+type = "clock"
+output = "DP-2"
+cx = 1280.0
+cy = 520.0
+box_width = 920.0
+box_height = 56.0
+placement_width = 2560.0
+placement_height = 1440.0
+
+[lockscreen_widgets.widget.date.settings]
+background = false
+center_text = true
+color = "#ffffff"
+font_family = "Roboto Light"
+format = "{:%A, %d %B}"
+
 # Off because location lookup was off in v4. Set [location] address to use it.
 [weather]
 enabled = false

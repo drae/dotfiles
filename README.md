@@ -12,13 +12,13 @@ The GitHub token used by `mise install` (to avoid API rate limits) lives age-enc
 ## Niri desktop
 
 Niri + Noctalia v5, with a glass look (`niri/cfg/glass.kdl`) and Rainmeter-style tiles (the `squares` plugin).
-`niri-stash` adds minimise (`Mod+M`), restore (`Mod+Shift+M`) and show desktop (`Mod+D`). `Mod+grave` drops down a Ghostty terminal.
+`niri-stash` adds minimise (`Mod+M`), restore (`Mod+Shift+M`) and show desktop (`Mod+D`). `Mod+grave` drops down a Ghostty terminal, `Mod+Y` opens Yazi.
 
 Not in the repo, so restore by hand on a new machine:
 
 - **Fonts:** copy Poiret One, Roboto Light and Code Bold from the Rainmeter skins in OneDrive to `~/.local/share/fonts`.
 - **Wallpaper:** comes from OneDrive (`Pictures/Backgrounds`).
-- **Apps:** `pacman -S discord ghostty papirus-icon-theme qt5ct qt6ct`.
+- **Apps:** `pacman -S discord ghostty papirus-icon-theme qt5ct qt6ct yazi zoxide resvg`.
 - **Icons:** run `~/.local/share/icon-setup/papirus-gruvbox.sh`, then
   `gsettings set org.gnome.desktop.interface icon-theme Papirus-Gruvbox`.
 - **Cursor:** put the Gruvbox variant from [sainnhe/capitaine-cursors](https://github.com/sainnhe/capitaine-cursors/releases)

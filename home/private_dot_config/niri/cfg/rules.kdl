@@ -34,3 +34,10 @@
         default-column-width { fixed 1080; }
         default-window-height { fixed 920; }
     }
+
+    // Browser: about 1800px of the 2560px screen
+    window-rule {
+        match app-id="^firefox$"
+        exclude title="^Picture-in-Picture$"
+        default-column-width { proportion 0.7; }
+    }
