@@ -12,13 +12,13 @@ settings_window_translucent = true
 # The launcher drops out of the bar, like the control centre
 launcher_placement = "attached"
 launcher_position = "auto"
-transparency_mode = "glass"
+transparency_mode = "solid"
 
 [notification]
-background_opacity = 0.6
+background_opacity = 1.0
 
 [osd]
-background_opacity = 0.6
+background_opacity = 1.0
 
 [theme]
 mode = "dark"
@@ -100,7 +100,7 @@ margin_ends = 0
 margin_edge = 0
 radius = 0
 thickness = 36
-background_opacity = 0.5
+background_opacity = 1.0
 border_width = 0.0
 start = ["launcher", "media"]
 center = ["workspaces"]
@@ -115,7 +115,7 @@ smart_auto_hide = true
 auto_hide_reveal_delay_ms = 100
 reserve_space = false
 pinned = ["firefox", "com.mitchellh.ghostty", "org.gnome.Nautilus", "discord", "steam"]
-background_opacity = 0.5
+background_opacity = 1.0
 border_width = 1.0
 icon_size = 44
 margin_edge = 8
