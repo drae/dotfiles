@@ -18,7 +18,7 @@ Not in the repo, so restore by hand on a new machine:
 
 - **Fonts:** copy Poiret One, Roboto Light and Code Bold from the Rainmeter skins in OneDrive to `~/.local/share/fonts`.
 - **Wallpaper:** comes from OneDrive (`Pictures/Backgrounds`).
-- **Apps:** `pacman -S discord ghostty papirus-icon-theme qt5ct qt6ct yazi resvg`.
+- **Apps:** `pacman -S discord ghostty ghostty-nautilus xdg-terminal-exec papirus-icon-theme qt5ct qt6ct yazi resvg`.
 - **Icons:** run `~/.local/share/icon-setup/papirus-gruvbox.sh`, then
   `gsettings set org.gnome.desktop.interface icon-theme Papirus-Gruvbox`.
 - **Cursor:** put the Gruvbox variant from [sainnhe/capitaine-cursors](https://github.com/sainnhe/capitaine-cursors/releases)
