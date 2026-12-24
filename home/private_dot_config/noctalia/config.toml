@@ -28,11 +28,6 @@ wallpaper_scheme = "faithful" # used if source is switched back to "wallpaper"
 [theme.templates]
 builtin_ids = ["gtk3", "gtk4", "qt"]
 
-# The built-in Alacritty template writes to alacritty/themes, which chezmoi owns and cleans.
-[theme.templates.user.alacritty-colors]
-input_path = "/usr/share/noctalia/assets/templates/alacritty/alacritty.toml"
-output_path = "$XDG_CONFIG_HOME/alacritty/noctalia.toml"
-
 [theme.templates.user.ghostty-colors]
 input_path = "/usr/share/noctalia/assets/templates/ghostty/ghostty"
 output_path = "$XDG_CONFIG_HOME/ghostty/noctalia-colors"
