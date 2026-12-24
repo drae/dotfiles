@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Starts Plex on an empty niri workspace, or goes to it if it is already open.
+# Plex draws a blank window under Wayland, which niri/cfg/misc.kdl forces for Qt apps, so use X11.
+set -euo pipefail
+
+id=$(niri msg --json windows | jq -r 'first(.[] | select(.app_id == "Plex") | .id) // empty')
+if [[ -n $id ]]; then
+    exec niri msg action focus-window --id "$id"
+fi
+
+# The last workspace on a monitor is always empty.
+last=$(niri msg --json workspaces | jq -r '(.[] | select(.is_focused) | .output) as $o | [.[] | select(.output == $o) | .idx] | max')
+niri msg action focus-workspace "$last"
+export QT_QPA_PLATFORM=xcb
+exec /usr/bin/Plex "$@"

@@ -41,3 +41,9 @@
         exclude title="^Picture-in-Picture$"
         default-column-width { proportion 0.7; }
     }
+
+    // Plex: full width, with the bar still visible (plex-desktop gives it its own workspace)
+    window-rule {
+        match app-id="^Plex$"
+        open-maximized true
+    }

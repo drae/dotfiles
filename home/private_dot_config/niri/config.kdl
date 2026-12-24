@@ -497,6 +497,11 @@ binds {
 }
 
 // Last, so these win over the layout settings above.
+// Noctalia handles the hot corners
+gestures {
+    hot-corners { off; }
+}
+
 include "./cfg/glass.kdl"
 include "./cfg/shaders.kdl"
 include optional=true "./noctalia-colors.kdl"

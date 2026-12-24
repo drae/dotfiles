@@ -8,6 +8,9 @@ font_family = "Open Sans"
 settings_window_translucent = true
 
 [shell.panel]
+# The launcher drops out of the bar, like the control centre
+launcher_placement = "attached"
+launcher_position = "auto"
 transparency_mode = "glass"
 
 [notification]
@@ -103,13 +106,35 @@ radius = 14
 thickness = 36
 background_opacity = 0.5
 border_width = 1.0
-start = ["launcher", "taskbar", "media"]
+start = ["launcher", "media"]
 center = ["workspaces"]
 end = ["tray", "volume", "notifications", "control-center", "date", "clock"]
 
-# Icons only: one per open window, including stashed ones
-[widget.taskbar]
-show_window_title = false
+# Slides up when the pointer rests on the bottom edge; stays visible on an empty workspace.
+# Top layer, so it stays out of fullscreen games.
+[dock]
+enabled = true
+smart_auto_hide = true
+auto_hide_reveal_delay_ms = 100
+reserve_space = false
+pinned = ["firefox", "com.mitchellh.ghostty", "org.gnome.Nautilus", "discord", "steam"]
+background_opacity = 0.5
+border_width = 1.0
+icon_size = 44
+margin_edge = 8
+magnification_scale = 1.3
+
+[hot_corners]
+enabled = true
+delay_ms = 120
+
+[hot_corners.top_left]
+action = "command"
+command = "niri msg action toggle-overview"
+
+[hot_corners.top_right]
+action = "command"
+command = "noctalia msg panel-toggle control-center"
 
 [widget.media]
 hide_when_no_media = true
