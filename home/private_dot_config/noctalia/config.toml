@@ -104,7 +104,10 @@ background_opacity = 1.0
 border_width = 0.0
 start = ["launcher", "media"]
 center = ["workspaces"]
-end = ["tray", "hass", "volume", "notifications", "control-center"]
+scale = 1.35
+widget_spacing = 8
+# apps, a gap, then system icons
+end = ["tray", "hass", "gap", "volume", "control-center", "notifications"]
 
 # Slides up when the pointer rests on the bottom edge; stays visible on an empty workspace.
 # Top layer, so it stays out of fullscreen games.
@@ -132,6 +135,13 @@ command = "niri msg action toggle-overview"
 [hot_corners.top_right]
 action = "command"
 command = "noctalia msg panel-toggle drae/keybinds:sheet"
+
+[widget.gap]
+type = "spacer"
+length = 20
+
+[widget.volume]
+show_label = false
 
 [widget.hass]
 type = "custom_button"
