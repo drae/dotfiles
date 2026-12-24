@@ -1,0 +1,28 @@
+id           = "drae/squares"
+name         = "Squares"
+version      = "1.0.0"
+plugin_api   = 46
+author       = "drae"
+icon         = "square"
+description  = "Small labelled system tiles, after the Encoded Squares Rainmeter skin."
+tags         = ["desktop", "system"]
+dependencies = ["nvidia-smi"]
+
+[[desktop_widget]]
+id    = "tile"
+entry = "tile.luau"
+
+  [[desktop_widget.setting]]
+  key       = "stat"
+  type      = "select"
+  label_key = "settings.stat.label"
+  default   = "cpu"
+  options   = [
+    { value = "cpu",       label_key = "settings.stat.cpu" },
+    { value = "ram",       label_key = "settings.stat.ram" },
+    { value = "cpu_temp",  label_key = "settings.stat.cpu_temp" },
+    { value = "gpu",       label_key = "settings.stat.gpu" },
+    { value = "gpu_temp",  label_key = "settings.stat.gpu_temp" },
+    { value = "gpu_power", label_key = "settings.stat.gpu_power" },
+    { value = "coolant",   label_key = "settings.stat.coolant" },
+  ]

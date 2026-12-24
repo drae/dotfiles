@@ -1,0 +1,10 @@
+{
+  "settings.stat.label": "Reading",
+  "settings.stat.cpu": "CPU usage",
+  "settings.stat.ram": "RAM usage",
+  "settings.stat.cpu_temp": "CPU temperature",
+  "settings.stat.gpu": "GPU usage",
+  "settings.stat.gpu_temp": "GPU temperature",
+  "settings.stat.gpu_power": "GPU power",
+  "settings.stat.coolant": "Coolant temperature (Aquacomputer D5 Next)"
+}

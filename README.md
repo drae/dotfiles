@@ -8,3 +8,13 @@
 
 The GitHub token used by `mise install` (to avoid API rate limits) lives age-encrypted in
 `home/.github-token.age`. To replace it: `printf '%s' "$TOKEN" | chezmoi encrypt > home/.github-token.age`
+
+## Niri desktop
+
+Niri + Noctalia v5, with a glass look (`niri/cfg/glass.kdl`) and Rainmeter-style tiles (the `squares` plugin).
+Not in the repo, so restore by hand on a new machine:
+
+- **Fonts:** copy Poiret One, Roboto Light and Code Bold from the Rainmeter skins in OneDrive to `~/.local/share/fonts`.
+- **Wallpaper:** comes from OneDrive (`Pictures/Backgrounds`).
+- **Login screen:** run `~/.local/share/greeter-setup/1-install.sh`, sync from Noctalia's Security settings, then `2-switch.sh`
+  and `3-glass.sh`. `rollback.sh` goes back to SDDM.

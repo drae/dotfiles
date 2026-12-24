@@ -1,24 +1,25 @@
 [general]
 import = [
-  "~/.config/alacritty/themes/themes/gruvbox_material_medium_dark.toml"
+  "~/.config/alacritty/themes/themes/gruvbox_material_medium_dark.toml",
 ]
 
 [font]
 size = 12.0
 
 [font.normal]
-family = "Monaspace Neon"
+family = "Monaspace Neon NF"
 style = "Regular"
 
 [font.italic]
-family = "Monaspace Krypton"
+family = "Monaspace Krypton NF"
 style = "Italic"
 
 [font.bold]
-family = "Monaspace Neon"
+family = "Monaspace Neon NF"
 style = "Bold"
 
 [window]
+opacity = 0.8
 padding = { x = 10, y = 10 }
 
 [keyboard]
