@@ -18,7 +18,7 @@ setopt nolisttypes
 setopt listpacked
 setopt automenu
 unsetopt BEEP
-setopt vi
+bindkey -e                    # without this, EDITOR=nvim puts zsh in vi mode
 
 
 #
@@ -200,6 +200,18 @@ y() {
 # zsh-users/zsh-history-substring-search
 bindkey "$terminfo[kcuu1]" history-substring-search-up
 bindkey "$terminfo[kcud1]" history-substring-search-down
+
+# zsh leaves these unbound. Home and End vary with the terminal's keypad mode, and in tmux.
+bindkey '^[[3~' delete-char            # Delete
+bindkey '^[[3;5~' kill-word            # Ctrl+Delete
+bindkey '^[[H' beginning-of-line       # Home
+bindkey '^[OH' beginning-of-line
+bindkey '^[[1~' beginning-of-line
+bindkey '^[[F' end-of-line             # End
+bindkey '^[OF' end-of-line
+bindkey '^[[4~' end-of-line
+bindkey '^[[1;5D' backward-word        # Ctrl+Left
+bindkey '^[[1;5C' forward-word         # Ctrl+Right
 
 
 #
