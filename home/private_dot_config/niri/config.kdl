@@ -245,7 +245,8 @@ binds {
     Mod+Shift+Slash hotkey-overlay-title="Show Keybinds" { spawn "noctalia" "msg" "panel-toggle" "drae/keybinds:sheet"; }
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
-    Mod+T hotkey-overlay-title="Open a Terminal: Ghostty" { spawn "ghostty"; }
+    Mod+T hotkey-overlay-title="Terminal: New Tab" { spawn "ghostty" "+new-tab"; }
+    Mod+Shift+T hotkey-overlay-title="Terminal: New Window" { spawn "ghostty" "+new-window"; }
     Mod+E hotkey-overlay-title="File Manager: Files" { spawn "nautilus" "--new-window"; }
     Mod+Y hotkey-overlay-title="File Manager: Yazi" { spawn "ghostty" "+new-window" "-e" "yazi"; }
     Mod+grave repeat=false hotkey-overlay-title="Drop-down Terminal" { spawn "ghostty" "+toggle-quick-terminal"; }

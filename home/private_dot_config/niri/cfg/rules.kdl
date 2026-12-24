@@ -37,6 +37,14 @@
         default-column-width { proportion 0.7; }
     }
 
+    // Terminal: floats in the centre at its own size (set in the Ghostty config)
+    window-rule {
+        match app-id="^com.mitchellh.ghostty$"
+        open-floating true
+        default-column-width {}
+        default-window-height {}
+    }
+
     // Plex: full width, with the bar still visible (plex-desktop gives it its own workspace)
     window-rule {
         match app-id="^Plex$"
