@@ -1,10 +1,10 @@
 id           = "drae/squares"
 name         = "Squares"
-version      = "1.0.0"
+version      = "1.1.0"
 plugin_api   = 46
 author       = "drae"
 icon         = "square"
-description  = "Small labelled system tiles, after the Encoded Squares Rainmeter skin."
+description  = "System tiles and a one-line clock, after the Encoded Squares and mínimo Rainmeter skins."
 tags         = ["desktop", "system"]
 dependencies = ["nvidia-smi"]
 
@@ -21,8 +21,14 @@ entry = "tile.luau"
     { value = "cpu",       label_key = "settings.stat.cpu" },
     { value = "ram",       label_key = "settings.stat.ram" },
     { value = "cpu_temp",  label_key = "settings.stat.cpu_temp" },
+    { value = "cpu_power", label_key = "settings.stat.cpu_power" },
     { value = "gpu",       label_key = "settings.stat.gpu" },
     { value = "gpu_temp",  label_key = "settings.stat.gpu_temp" },
     { value = "gpu_power", label_key = "settings.stat.gpu_power" },
     { value = "coolant",   label_key = "settings.stat.coolant" },
+    { value = "pump_power", label_key = "settings.stat.pump_power" },
   ]
+
+[[desktop_widget]]
+id    = "clock"
+entry = "clock.luau"

@@ -3,6 +3,8 @@
   "settings.stat.cpu": "CPU usage",
   "settings.stat.ram": "RAM usage",
   "settings.stat.cpu_temp": "CPU temperature",
+  "settings.stat.cpu_power": "CPU power",
+  "settings.stat.pump_power": "Pump power (Aquacomputer D5 Next)",
   "settings.stat.gpu": "GPU usage",
   "settings.stat.gpu_temp": "GPU temperature",
   "settings.stat.gpu_power": "GPU power",

@@ -158,7 +158,7 @@ enabled = true
 timeout = 2400.0
 
 # Desktop widgets, after the "Drae" Rainmeter layout on a 2560x1440 screen:
-# Lampo clock at top centre, Encoded-style tiles at bottom right.
+# mínimo clock at top left (below the bar), Encoded-style tiles at bottom right.
 [plugins]
 enabled = ["drae/squares", "drae/keybinds"]
 
@@ -166,22 +166,11 @@ enabled = ["drae/squares", "drae/keybinds"]
 enabled = true
 
 [desktop_widgets.widget.clock]
-type = "clock"
+type = "drae/squares:clock"
 output = "DP-2"
-cx = 1280.0
-cy = 135.0
-box_width = 460.0
-box_height = 160.0
-settings = { format = "{:%H:%M}", center_text = true, background = false, color = "#ffffff", font_family = "Poiret One" }
-
-[desktop_widgets.widget.date]
-type = "clock"
-output = "DP-2"
-cx = 1280.0
-cy = 235.0
-box_width = 460.0
-box_height = 36.0
-settings = { format = "{:%A, %d %B}", center_text = true, background = false, color = "#ffffff", font_family = "Roboto Light" }
+cx = 224.0
+cy = 111.0
+settings = { background = false }
 
 [desktop_widgets.widget.media]
 type = "media_player"
@@ -195,48 +184,62 @@ settings = { album_art_background = true, hide_when_no_media = true, background_
 [desktop_widgets.widget.sq_gpu]
 type = "drae/squares:tile"
 output = "DP-2"
-cx = 2141.0
+cx = 2136.0
 cy = 1346.0
 settings = { stat = "gpu", background = false }
 
 [desktop_widgets.widget.sq_cpu]
 type = "drae/squares:tile"
 output = "DP-2"
-cx = 2216.0
+cx = 2211.0
 cy = 1346.0
 settings = { stat = "cpu", background = false }
 
 [desktop_widgets.widget.sq_ram]
 type = "drae/squares:tile"
 output = "DP-2"
-cx = 2291.0
+cx = 2286.0
 cy = 1346.0
 settings = { stat = "ram", background = false }
-
-[desktop_widgets.widget.sq_cpu_temp]
-type = "drae/squares:tile"
-output = "DP-2"
-cx = 2366.0
-cy = 1346.0
-settings = { stat = "cpu_temp", background = false }
-
-[desktop_widgets.widget.sq_gpu_temp]
-type = "drae/squares:tile"
-output = "DP-2"
-cx = 2441.0
-cy = 1346.0
-settings = { stat = "gpu_temp", background = false }
 
 [desktop_widgets.widget.sq_coolant]
 type = "drae/squares:tile"
 output = "DP-2"
-cx = 2516.0
+cx = 2361.0
 cy = 1346.0
 settings = { stat = "coolant", background = false }
+
+[desktop_widgets.widget.sq_cpu_temp]
+type = "drae/squares:tile"
+output = "DP-2"
+cx = 2436.0
+cy = 1346.0
+settings = { stat = "cpu_temp", background = false }
+
+[desktop_widgets.widget.sq_cpu_power]
+type = "drae/squares:tile"
+output = "DP-2"
+cx = 2511.0
+cy = 1346.0
+settings = { stat = "cpu_power", background = false }
 
 [desktop_widgets.widget.sq_gpu_power]
 type = "drae/squares:tile"
 output = "DP-2"
-cx = 2516.0
+cx = 2511.0
 cy = 1271.0
 settings = { stat = "gpu_power", background = false }
+
+[desktop_widgets.widget.sq_gpu_temp]
+type = "drae/squares:tile"
+output = "DP-2"
+cx = 2511.0
+cy = 1196.0
+settings = { stat = "gpu_temp", background = false }
+
+[desktop_widgets.widget.sq_pump_power]
+type = "drae/squares:tile"
+output = "DP-2"
+cx = 2511.0
+cy = 1121.0
+settings = { stat = "pump_power", background = false }

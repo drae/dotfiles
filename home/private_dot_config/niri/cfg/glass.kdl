@@ -39,9 +39,9 @@ layer-rule {
     background-effect { xray false; }
 }
 
-// Frosted Squares tiles
+// Frosted Squares tiles (not the clock, which has no background)
 layer-rule {
-    match namespace="^noctalia-desktop-widget-drae/squares"
+    match namespace="^noctalia-desktop-widget-drae/squares:tile"
     background-effect { blur true; }
 }
 
