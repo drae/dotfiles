@@ -240,13 +240,15 @@ binds {
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+T hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
-    Mod+D hotkey-overlay-title="Run an Application" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    Mod+D hotkey-overlay-title="Show Desktop" { spawn-sh "~/.local/bin/niri-stash desktop"; }
     Mod+Space hotkey-overlay-title="Run an Application" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
     Mod+S hotkey-overlay-title="Control Center" { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
     Mod+Shift+S hotkey-overlay-title="Noctalia Settings" { spawn "noctalia" "msg" "settings-toggle"; }
     Mod+Shift+W hotkey-overlay-title="Wallpaper" { spawn "noctalia" "msg" "panel-toggle" "wallpaper"; }
     Mod+Shift+Q hotkey-overlay-title="Session Menu" { spawn "noctalia" "msg" "panel-toggle" "session"; }
     Mod+Shift+D hotkey-overlay-title="Edit Desktop Widgets" { spawn "noctalia" "msg" "desktop-widgets-toggle-edit"; }
+    Mod+M hotkey-overlay-title="Minimise Window" { spawn-sh "~/.local/bin/niri-stash hide"; }
+    Mod+Shift+M hotkey-overlay-title="Restore Window" { spawn-sh "~/.local/bin/niri-stash restore"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen" { spawn "noctalia" "msg" "session" "lock"; }
 
     // You can also use a shell. Do this if you need pipes, multiple commands, etc.

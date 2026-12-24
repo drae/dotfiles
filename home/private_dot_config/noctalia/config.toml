@@ -52,9 +52,16 @@ radius = 14
 thickness = 36
 background_opacity = 0.5
 border_width = 1.0
-start = ["launcher", "media", "active_window"]
+start = ["launcher", "taskbar", "media"]
 center = ["workspaces"]
-end = ["tray", "cpu", "temp", "ram", "network_rx", "network_tx", "volume", "notifications", "control-center", "date", "clock"]
+end = ["tray", "volume", "notifications", "control-center", "date", "clock"]
+
+# Icons only: one per open window, including stashed ones
+[widget.taskbar]
+show_window_title = false
+
+[widget.media]
+hide_when_no_media = true
 
 # Same timings as v4
 [idle.behavior.screen-off]
