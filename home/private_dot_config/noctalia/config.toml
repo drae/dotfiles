@@ -39,10 +39,10 @@ input_path = "templates/niri-colors.kdl"
 output_path = "$XDG_CONFIG_HOME/niri/noctalia-colors.kdl"
 
 [wallpaper]
-directory = "~/Onedrive/Pictures/Backgrounds"
+directory = "~/OneDrive-K1/Pictures/Backgrounds"
 
 [wallpaper.default]
-path = "~/Onedrive/Pictures/Backgrounds/vladstudio/vladstudio_merry_xmas_moon_wallpaper.jpg"
+path = "~/.local/share/backgrounds/vladstudio_merry_xmas_moon_wallpaper.jpg" # a local copy, so it is there before OneDrive starts
 
 # Blurred wallpaper for niri's overview (placed there by niri/cfg/glass.kdl)
 [backdrop]
