@@ -76,9 +76,14 @@ zinit wait lucid for \
 # Loaded after the turbo zicompinit above (compdefs registered before a compinit get wiped).
 # Bridges: fall back to a command's native zsh/bash completion when carapace has no completer.
 export CARAPACE_BRIDGES='zsh,bash'
+# carapace escapes ":" as "\:" and inserts it literally, so "task talos:<Tab>" matched nothing.
+# zsh needs no escape there: strip it from the inserted values.
+_load_carapace() {
+  source <(carapace _carapace zsh | sed 's|<<<"${values}"|<<<"${values//\\\\:/:}"|')
+}
 zinit wait lucid for \
   id-as"carapace" has"carapace" nocompile \
-  atload'source <(carapace _carapace zsh)' \
+  atload'_load_carapace' \
     zdharma-continuum/null
 
 # Up/down arrow search for substrings in history
@@ -91,7 +96,8 @@ zinit light djui/alias-tips
 zinit light bobsoppe/zsh-ssh-agent
 
 # atuin (binary from mise - version pinned & bumped by Renovate; completions via carapace)
-(( $+commands[atuin] )) && eval "$(atuin init zsh)"
+# Ctrl+R only: the arrows belong to history-substring-search (see Bindings)
+(( $+commands[atuin] )) && eval "$(atuin init zsh --disable-up-arrow)"
 
 #
 # autosuggest/fzf
@@ -201,6 +207,8 @@ y() {
 # zsh-users/zsh-history-substring-search
 bindkey "$terminfo[kcuu1]" history-substring-search-up
 bindkey "$terminfo[kcud1]" history-substring-search-down
+bindkey '^[[A' history-substring-search-up      # the same keys in the terminal's normal cursor mode
+bindkey '^[[B' history-substring-search-down
 
 # zsh leaves these unbound. Home and End vary with the terminal's keypad mode, and in tmux.
 bindkey '^[[3~' delete-char            # Delete
