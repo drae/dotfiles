@@ -1,20 +1,20 @@
 # -----------------------------------------------------------------------------
-# K9s Gruvbox Dark Skin
+# K9s Gruvbox Dark Skin, recoloured to Gruvbox Material (medium)
 # Author: [@indiebrain](https://github.com/indiebrain)
 # -----------------------------------------------------------------------------
 
 # Styles...
-foreground: &foreground "#ebdbb2"
-background: &background "#333333"
-current_line: &current_line "#ebdbb2"
-selection: &selection "#3c3735"
-comment: &comment "#bdad93"
-cyan: &cyan "#689d69"
-green: &green "#989719"
-orange: &orange "#d79920"
-magenta: &magenta "#b16185"
-blue: &blue "#448488"
-red: &red "#cc231c"
+foreground: &foreground "#d4be98"
+background: &background "#282828"
+current_line: &current_line "#d4be98"
+selection: &selection "#45403d"
+comment: &comment "#a89984"
+cyan: &cyan "#89b482"
+green: &green "#a9b665"
+orange: &orange "#d8a657"
+magenta: &magenta "#d3869b"
+blue: &blue "#7daea3"
+red: &red "#ea6962"
 
 k9s:
   body:

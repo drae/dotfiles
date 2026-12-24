@@ -8,3 +8,23 @@
 
 The GitHub token used by `mise install` (to avoid API rate limits) lives age-encrypted in
 `home/.github-token.age`. To replace it: `printf '%s' "$TOKEN" | chezmoi encrypt > home/.github-token.age`
+
+## Niri desktop
+
+Niri + Noctalia v5, with a glass look (`niri/cfg/glass.kdl`) and Rainmeter-style tiles (the `squares` plugin).
+`niri-stash` adds minimise (`Mod+M`), restore (`Mod+Shift+M`) and show desktop (`Mod+D`). `Mod+grave` drops down a Ghostty terminal, `Mod+Shift+/` shows every shortcut (the `keybinds` plugin), `Mod+Y` opens Yazi.
+
+Not in the repo, so restore by hand on a new machine:
+
+- **Fonts:** copy Poiret One, Roboto Light and Code Bold from the Rainmeter skins in OneDrive to `~/.local/share/fonts`.
+- **Wallpaper:** comes from OneDrive (`Pictures/Backgrounds`).
+- **Apps:** `pacman -S discord ghostty ghostty-nautilus xdg-terminal-exec papirus-icon-theme qt5ct qt6ct yazi resvg gst-plugins-good`.
+- **Home Assistant window (`Mod+A`):** a small Rust app, `hass-dashboard`. Build it from its own repo, and put the
+  dashboard address in `~/.config/hass-dashboard-url`.
+- **Icons:** run `~/.local/share/icon-setup/papirus-gruvbox.sh`, then
+  `gsettings set org.gnome.desktop.interface icon-theme Papirus-Gruvbox`.
+- **Cursor:** put the Gruvbox variant from [sainnhe/capitaine-cursors](https://github.com/sainnhe/capitaine-cursors/releases)
+  in `~/.local/share/icons/capitaine-cursors-gruvbox`, then
+  `gsettings set org.gnome.desktop.interface cursor-theme capitaine-cursors-gruvbox`.
+- **Login screen:** run `~/.local/share/greeter-setup/1-install.sh`, sync from Noctalia's Security settings, then `2-switch.sh`
+  and `3-glass.sh`. `rollback.sh` goes back to SDDM.

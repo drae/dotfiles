@@ -1,0 +1,61 @@
+     // if you use steam you will probably like these
+    window-rule {
+        match app-id="^steam$"
+        exclude title=r#"^[Ss]team$"#
+        open-floating true
+    }
+
+    window-rule {
+       match app-id="^steam$" title=r#"^notificationtoasts_\d+_desktop$"#
+       default-floating-position x=10 y=10 relative-to="bottom-right"
+       open-focused false
+    }
+
+//    layer-rule {
+//        match namespace="^noctalia-wallpaper*"
+//        place-within-backdrop true
+//    }
+
+    // Games: allow VRR while one is on screen (the output is set to on-demand)
+    window-rule {
+        match app-id="^steam_app_"
+        match app-id="^gamescope$"
+        variable-refresh-rate true
+    }
+
+    window-rule {
+        match app-id="dev.noctalia.Noctalia"
+        open-floating true
+        default-column-width { fixed 1080; }
+        default-window-height { fixed 920; }
+    }
+
+    // Browser: about 1800px of the 2560px screen
+    window-rule {
+        match app-id="^firefox$"
+        exclude title="^Picture-in-Picture$"
+        default-column-width { proportion 0.7; }
+    }
+
+    // Terminal: floats in the centre at its own size (set in the Ghostty config)
+    window-rule {
+        match app-id="^com.mitchellh.ghostty$"
+        open-floating true
+        default-column-width {}
+        default-window-height {}
+    }
+
+    // Plex: full width, with the bar still visible (plex-desktop gives it its own workspace)
+    window-rule {
+        match app-id="^Plex$"
+        open-maximized true
+    }
+
+    // Home Assistant dashboard (hass-dashboard app): sits over the right-hand side
+    window-rule {
+        match app-id="^io.github.drae.HassDashboard$"
+        open-floating true
+        default-column-width { fixed 1770; }
+        default-window-height { fixed 1380; }
+        default-floating-position x=12 y=12 relative-to="top-right"
+    }

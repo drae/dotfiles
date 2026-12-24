@@ -1,0 +1,58 @@
+// Glass look. Remove this file's include from config.kdl to turn it all off.
+
+layout {
+    gaps 12
+    focus-ring { on; width 2; }
+    shadow {
+        on
+        softness 40
+        spread 4
+        offset x=0 y=10
+        color "#00000070"
+    }
+}
+
+blur {
+    // 6 passes melt the wallpaper into a wash of colour (Mica); 4 keeps shapes visible (Acrylic).
+    passes 6
+    offset 4.0
+    noise 0.02
+    saturation 1.5
+}
+
+// Mica: blurs the wallpaper only, which is computed once and so costs almost nothing.
+window-rule {
+    match app-id="^org.gnome.Nautilus$"
+    match app-id="^dev.noctalia.Noctalia$"
+    draw-border-with-background false
+    background-effect { blur true; }
+}
+
+window-rule {
+    match app-id="^org.gnome.Nautilus$"
+    opacity 0.9
+}
+
+// Panels sit on top of windows, so these blur whatever is really behind them.
+layer-rule {
+    match namespace="^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$"
+    background-effect { xray false; }
+}
+
+// Frosted Squares tiles (not the clock, which has no background)
+layer-rule {
+    match namespace="^noctalia-desktop-widget-drae/squares:tile"
+    background-effect { blur true; }
+}
+
+// Drop-down terminal
+layer-rule {
+    match namespace="^ghostty-quick-terminal$"
+    shadow { on; }
+}
+
+// Blurred wallpaper behind the overview
+layer-rule {
+    match namespace="^noctalia-backdrop"
+    place-within-backdrop true
+}

@@ -1,0 +1,35 @@
+# Yazi's default folder and fallback icons in Gruvbox Material colours; the rest follows the terminal.
+[icon]
+dirs  = [
+	{ name = ".config", text = "", fg = "#d8a657" },
+	{ name = ".git", text = "", fg = "#d8a657" },
+	{ name = ".github", text = "", fg = "#d8a657" },
+	{ name = ".npm", text = "", fg = "#d8a657" },
+	{ name = "Desktop", text = "", fg = "#d8a657" },
+	{ name = "Development", text = "", fg = "#d8a657" },
+	{ name = "Documents", text = "", fg = "#d8a657" },
+	{ name = "Downloads", text = "", fg = "#d8a657" },
+	{ name = "Library", text = "", fg = "#d8a657" },
+	{ name = "Movies", text = "", fg = "#d8a657" },
+	{ name = "Music", text = "", fg = "#d8a657" },
+	{ name = "Pictures", text = "", fg = "#d8a657" },
+	{ name = "Public", text = "", fg = "#d8a657" },
+	{ name = "Videos", text = "", fg = "#d8a657" },
+]
+conds = [
+	# Special files
+	{ if = "orphan", text = "", fg = "#ddc7a1" },
+	{ if = "link", text = "", fg = "#928374" },
+	{ if = "block", text = "", fg = "#a9b665" },
+	{ if = "char", text = "", fg = "#a9b665" },
+	{ if = "fifo", text = "", fg = "#a9b665" },
+	{ if = "sock", text = "", fg = "#a9b665" },
+	{ if = "sticky", text = "", fg = "#a9b665" },
+	{ if = "dummy", text = "", fg = "#ea6962" },
+
+	# Fallback
+	{ if = "dir & hovered", text = "", fg = "#d8a657" },
+	{ if = "dir", text = "", fg = "#d8a657" },
+	{ if = "exec", text = "", fg = "#a9b665" },
+	{ if = "!dir", text = "", fg = "#ddc7a1" },
+]

@@ -1,0 +1,260 @@
+# Noctalia v5. Hand-written base config; changes made in the Settings UI and the
+# widget editor are saved to ~/.local/state/noctalia/settings.toml and win over this.
+
+[shell]
+corner_radius_scale = 0.0 # square everywhere, like the windows; 1.0 for rounded
+polkit_agent = true
+setup_wizard_enabled = false
+font_family = "Open Sans"
+settings_window_translucent = true
+
+[shell.panel]
+# The launcher drops out of the bar, like the control centre
+launcher_placement = "attached"
+launcher_position = "auto"
+transparency_mode = "solid"
+
+[notification]
+background_opacity = 1.0
+
+[osd]
+background_opacity = 1.0
+
+[theme]
+mode = "dark"
+source = "community"
+community_palette = "Gruvbox Material Medium"
+wallpaper_scheme = "faithful" # used if source is switched back to "wallpaper"
+
+[theme.templates]
+builtin_ids = ["gtk3", "gtk4", "qt"]
+
+[theme.templates.user.ghostty-colors]
+input_path = "/usr/share/noctalia/assets/templates/ghostty/ghostty"
+output_path = "$XDG_CONFIG_HOME/ghostty/noctalia-colors"
+post_hook = "pkill -USR2 -x ghostty || true"
+
+[theme.templates.user.niri-colors]
+input_path = "templates/niri-colors.kdl"
+output_path = "$XDG_CONFIG_HOME/niri/noctalia-colors.kdl"
+
+[wallpaper]
+directory = "~/OneDrive/Pictures/Backgrounds"
+
+[wallpaper.default]
+path = "~/.local/share/backgrounds/vladstudio_merry_xmas_moon_wallpaper.jpg" # a local copy, so it is there before OneDrive starts
+
+# Blurred wallpaper for niri's overview (placed there by niri/cfg/glass.kdl)
+[backdrop]
+enabled = true
+blur_intensity = 0.6
+tint_intensity = 0.35
+
+# Same clock as the desktop, larger
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = ["clock", "date", "lockscreen-login-box@DP-2"]
+
+[lockscreen_widgets.widget.clock]
+type = "clock"
+output = "DP-2"
+cx = 1280.0
+cy = 330.0
+box_width = 920.0
+box_height = 300.0
+placement_width = 2560.0
+placement_height = 1440.0
+
+[lockscreen_widgets.widget.clock.settings]
+background = false
+center_text = true
+color = "#ffffff"
+font_family = "Poiret One"
+format = "{:%H:%M}"
+
+[lockscreen_widgets.widget.date]
+type = "clock"
+output = "DP-2"
+cx = 1280.0
+cy = 520.0
+box_width = 920.0
+box_height = 56.0
+placement_width = 2560.0
+placement_height = 1440.0
+
+[lockscreen_widgets.widget.date.settings]
+background = false
+center_text = true
+color = "#ffffff"
+font_family = "Roboto Light"
+format = "{:%A, %d %B}"
+
+# Off because location lookup was off in v4. Set [location] address to use it.
+[weather]
+enabled = false
+
+[bar.default]
+position = "top"
+margin_ends = 0
+margin_edge = 0
+radius = 0
+thickness = 36
+background_opacity = 1.0
+border_width = 0.0
+start = ["launcher", "media"]
+center = ["workspaces"]
+scale = 1.35
+widget_spacing = 8
+# apps, a gap, then system icons
+end = ["tray", "hass", "gap", "volume", "control-center", "notifications"]
+
+# Slides up when the pointer rests on the bottom edge; stays visible on an empty workspace.
+# Top layer, so it stays out of fullscreen games.
+[dock]
+enabled = true
+radius = 0
+smart_auto_hide = true
+auto_hide_reveal_delay_ms = 100
+reserve_space = false
+pinned = ["firefox", "com.mitchellh.ghostty", "org.gnome.Nautilus", "discord", "steam"]
+background_opacity = 1.0
+border_width = 1.0
+icon_size = 44
+margin_edge = 8
+magnification_scale = 1.3
+
+[hot_corners]
+enabled = true
+delay_ms = 120
+
+[hot_corners.top_left]
+action = "command"
+command = "niri msg action toggle-overview"
+
+[hot_corners.top_right]
+action = "command"
+command = "noctalia msg panel-toggle drae/keybinds:sheet"
+
+[widget.gap]
+type = "spacer"
+length = 20
+
+[widget.volume]
+show_label = false
+
+# The owl is drawn taller than the other icons
+[widget.control-center]
+scale = 0.9
+
+[widget.hass]
+type = "custom_button"
+glyph = "smart-home"
+custom_image = "~/.config/noctalia/icons/home-assistant-logo.svg"
+tooltip = "Home Assistant"
+
+[widget.hass.actions]
+left = "exec ~/.local/bin/hass-dashboard"
+
+[widget.media]
+hide_when_no_media = true
+
+# Same timings as v4
+[idle.behavior.screen-off]
+enabled = true
+timeout = 300.0
+
+[idle.behavior.lock-and-suspend]
+enabled = true
+timeout = 1800.0
+
+[idle.behavior.lock]
+enabled = true
+timeout = 2400.0
+
+# Desktop widgets, after the "Drae" Rainmeter layout on a 2560x1440 screen:
+# mínimo clock at top left (below the bar), Encoded-style tiles at bottom right.
+[plugins]
+enabled = ["drae/squares", "drae/keybinds"]
+
+[desktop_widgets]
+enabled = true
+
+[desktop_widgets.widget.clock]
+type = "drae/squares:clock"
+output = "DP-2"
+cx = 278.0
+cy = 122.0
+settings = { background = false }
+
+[desktop_widgets.widget.media]
+type = "media_player"
+output = "DP-2"
+cx = 215.0
+cy = 1340.0
+box_width = 390.0
+box_height = 156.0
+settings = { album_art_background = true, hide_when_no_media = true, background_opacity = 0.6 }
+
+[desktop_widgets.widget.sq_gpu]
+type = "drae/squares:tile"
+output = "DP-2"
+cx = 2136.0
+cy = 1391.0
+settings = { stat = "gpu", background = false }
+
+[desktop_widgets.widget.sq_cpu]
+type = "drae/squares:tile"
+output = "DP-2"
+cx = 2211.0
+cy = 1391.0
+settings = { stat = "cpu", background = false }
+
+[desktop_widgets.widget.sq_ram]
+type = "drae/squares:tile"
+output = "DP-2"
+cx = 2286.0
+cy = 1391.0
+settings = { stat = "ram", background = false }
+
+[desktop_widgets.widget.sq_coolant]
+type = "drae/squares:tile"
+output = "DP-2"
+cx = 2361.0
+cy = 1391.0
+settings = { stat = "coolant", background = false }
+
+[desktop_widgets.widget.sq_cpu_temp]
+type = "drae/squares:tile"
+output = "DP-2"
+cx = 2511.0
+cy = 1391.0
+settings = { stat = "cpu_temp", background = false }
+
+[desktop_widgets.widget.sq_cpu_power]
+type = "drae/squares:tile"
+output = "DP-2"
+cx = 2511.0
+cy = 1316.0
+settings = { stat = "cpu_power", background = false }
+
+[desktop_widgets.widget.sq_gpu_power]
+type = "drae/squares:tile"
+output = "DP-2"
+cx = 2511.0
+cy = 1241.0
+settings = { stat = "gpu_power", background = false }
+
+[desktop_widgets.widget.sq_gpu_temp]
+type = "drae/squares:tile"
+output = "DP-2"
+cx = 2436.0
+cy = 1391.0
+settings = { stat = "gpu_temp", background = false }
+
+[desktop_widgets.widget.sq_pump_power]
+type = "drae/squares:tile"
+output = "DP-2"
+cx = 2511.0
+cy = 1166.0
+settings = { stat = "pump_power", background = false }

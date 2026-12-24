@@ -18,7 +18,8 @@ setopt nolisttypes
 setopt listpacked
 setopt automenu
 unsetopt BEEP
-setopt vi
+bindkey -e                    # without this, EDITOR=nvim puts zsh in vi mode
+zle_highlight=(paste:none)    # pasted text is otherwise shown in reverse, which hides the cursor
 
 
 #
@@ -169,12 +170,49 @@ czmerge() {
 
 
 #
+# fastfetch: the real logo image where the terminal can show it, block characters elsewhere
+#
+fastfetch() {
+  if [[ -t 1 && $TERM == xterm-ghostty && -z $TMUX ]]; then
+    command fastfetch --logo-type kitty-direct --logo ~/.config/fastfetch/starstreak.png \
+      --logo-width 40 --logo-height 19 "$@"
+  else
+    command fastfetch "$@"
+  fi
+}
+
+
+#
+# yazi: "y" opens the file manager and leaves the shell in the folder you quit from (Q quits without moving)
+#
+y() {
+  local tmp="$(mktemp -t yazi-cwd.XXXXXX)" cwd
+  command yazi "$@" --cwd-file="$tmp"
+  cwd="$(<"$tmp")"
+  command rm -f -- "$tmp"
+  if [[ -n $cwd && $cwd != "$PWD" && -d $cwd ]]; then builtin cd -- "$cwd"; fi
+}
+
+
+#
 # Bindings
 #
 
 # zsh-users/zsh-history-substring-search
 bindkey "$terminfo[kcuu1]" history-substring-search-up
 bindkey "$terminfo[kcud1]" history-substring-search-down
+
+# zsh leaves these unbound. Home and End vary with the terminal's keypad mode, and in tmux.
+bindkey '^[[3~' delete-char            # Delete
+bindkey '^[[3;5~' kill-word            # Ctrl+Delete
+bindkey '^[[H' beginning-of-line       # Home
+bindkey '^[OH' beginning-of-line
+bindkey '^[[1~' beginning-of-line
+bindkey '^[[F' end-of-line             # End
+bindkey '^[OF' end-of-line
+bindkey '^[[4~' end-of-line
+bindkey '^[[1;5D' backward-word        # Ctrl+Left
+bindkey '^[[1;5C' forward-word         # Ctrl+Right
 
 
 #

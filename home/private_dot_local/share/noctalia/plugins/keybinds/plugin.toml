@@ -1,0 +1,24 @@
+id           = "drae/keybinds"
+name         = "Keybinds"
+version      = "1.0.0"
+plugin_api   = 57
+author       = "drae"
+icon         = "keyboard"
+description  = "Searchable cheat sheet of the shortcuts in the niri config."
+tags         = ["panel", "niri"]
+
+[[panel]]
+id             = "sheet"
+entry          = "sheet.luau"
+width          = 1120
+height         = "content"
+max_height     = 900
+placement      = "floating"
+position       = "top_right"
+keyboard_focus = "exclusive"
+
+  [[panel.setting]]
+  key       = "config"
+  type      = "string"
+  label_key = "settings.config.label"
+  default   = "~/.config/niri/config.kdl"

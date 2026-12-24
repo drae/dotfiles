@@ -1,0 +1,27 @@
+font-family = Monaspace Neon NF
+font-family-italic = Monaspace Krypton NF
+font-size = 12
+
+window-padding-x = 10
+window-padding-y = 10
+window-decoration = none
+
+# As in Windows Terminal: 180x55 characters, tabs always shown.
+# niri/cfg/rules.kdl floats the window in the centre; Mod+T opens a tab in it.
+window-width = 180
+window-height = 55
+window-show-tab-bar = always
+
+# Drop-down terminal, toggled with Mod+grave in niri: height, width.
+quick-terminal-position = top
+quick-terminal-size = 45%,70%
+
+# Hosts without Ghostty's terminfo get xterm-256color over SSH.
+shell-integration-features = ssh-env
+
+# One process for all windows, started at login by niri, so new ones open quickly.
+gtk-single-instance = true
+quit-after-last-window-closed = false
+
+# Written by Noctalia
+config-file = ?noctalia-colors

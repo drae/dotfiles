@@ -1,13 +1,3 @@
-# Alacritty themes straight from upstream rather than vendored (~160 files) in this repo.
-# Only the theme .toml files are extracted (the repo is ~40MB of preview images).
-[".config/alacritty/themes"]
-    type = "archive"
-    url = "https://github.com/alacritty/alacritty-theme/archive/refs/heads/master.tar.gz"
-    exact = true
-    stripComponents = 1
-    include = ["*/themes", "*/themes/*.toml", "*/LICENSE"]
-    refreshPeriod = "720h"
-
 # Cloudflare's security-audit Claude Code skill, straight from upstream (replaces the `npx skills` install
 # that symlinked it from ~/.agents). Only the skill folder is extracted. Pinned to a commit so new
 # instructions are reviewed before they land; bump the SHA to update.
