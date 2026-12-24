@@ -104,7 +104,7 @@ background_opacity = 1.0
 border_width = 0.0
 start = ["launcher", "media"]
 center = ["workspaces"]
-end = ["tray", "hass", "volume", "notifications", "control-center", "date", "clock"]
+end = ["tray", "hass", "volume", "notifications", "control-center"]
 
 # Slides up when the pointer rests on the bottom edge; stays visible on an empty workspace.
 # Top layer, so it stays out of fullscreen games.
@@ -168,8 +168,8 @@ enabled = true
 [desktop_widgets.widget.clock]
 type = "drae/squares:clock"
 output = "DP-2"
-cx = 224.0
-cy = 111.0
+cx = 278.0
+cy = 122.0
 settings = { background = false }
 
 [desktop_widgets.widget.media]
