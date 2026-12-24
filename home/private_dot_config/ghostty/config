@@ -2,8 +2,6 @@ font-family = Monaspace Neon NF
 font-family-italic = Monaspace Krypton NF
 font-size = 12
 
-# Glass: niri blurs what shows through (niri/cfg/glass.kdl).
-background-opacity = 0.8
 window-padding-x = 10
 window-padding-y = 10
 window-decoration = none
