@@ -192,9 +192,6 @@ y() {
   if [[ -n $cwd && $cwd != "$PWD" && -d $cwd ]]; then builtin cd -- "$cwd"; fi
 }
 
-# zoxide: "z name" jumps to a folder you use often; Yazi uses the same list
-(( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
-
 
 #
 # Bindings
