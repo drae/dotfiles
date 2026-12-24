@@ -163,6 +163,8 @@ layout {
 // Noctalia v5 also provides the polkit agent and clipboard history.
 spawn-at-startup "noctalia"
 spawn-at-startup "ghostty" "--initial-window=false"
+// Floats Firefox extension popups (Bitwarden)
+spawn-sh-at-startup "~/.local/bin/niri-float-popups"
 
 
 environment {

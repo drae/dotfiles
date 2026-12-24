@@ -1,0 +1,39 @@
+#!/usr/bin/python3
+"""Float Firefox extension popups, such as Bitwarden's.
+
+Firefox sets their title after the window opens, too late for niri's open-floating rule, so this
+watches for the title and floats each one then. Started by niri at login.
+"""
+import json
+import re
+import subprocess
+
+POPUP = re.compile(r"^Extension: ")
+WIDTH, HEIGHT = "480", "720"
+
+
+def action(name, window, *args):
+    subprocess.run(["niri", "msg", "action", name, "--id", str(window), *args], check=False)
+
+
+def main():
+    seen = set()  # each window is floated once, so it can still be tiled by hand
+    events = subprocess.Popen(["niri", "msg", "--json", "event-stream"], stdout=subprocess.PIPE, text=True)
+    for line in events.stdout:
+        event = json.loads(line)
+        if closed := event.get("WindowClosed"):
+            seen.discard(closed["id"])
+        window = event.get("WindowOpenedOrChanged", {}).get("window")
+        if not window or window["id"] in seen or window["app_id"] != "firefox":
+            continue
+        if POPUP.match(window["title"] or ""):
+            seen.add(window["id"])
+            if not window["is_floating"]:
+                action("move-window-to-floating", window["id"])
+            action("set-window-width", window["id"], WIDTH)
+            action("set-window-height", window["id"], HEIGHT)
+            action("center-window", window["id"])
+
+
+if __name__ == "__main__":
+    main()
