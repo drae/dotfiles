@@ -43,9 +43,9 @@
         open-maximized true
     }
 
-    // Home Assistant dashboard (hass-dashboard): slides over the right-hand side
+    // Home Assistant dashboard (hass-dashboard app): sits over the right-hand side
     window-rule {
-        match app-id="^hass$"
+        match app-id="^io.github.drae.HassDashboard$"
         open-floating true
         default-column-width { fixed 1770; }
         default-window-height { fixed 1380; }

@@ -4,7 +4,6 @@
 niri-stash hide     put the focused window away
 niri-stash restore  bring one back to the current workspace (menu if there are several)
 niri-stash desktop  show the bare desktop; run again to go back
-niri-stash toggle APP_ID COMMAND...  show or hide one app here, starting it if needed
 
 Hidden windows live on a workspace named "stash", which exists only while it holds something.
 """
@@ -32,8 +31,8 @@ def last_index(output):
     return max(w["idx"] for w in query("workspaces") if w["output"] == output)
 
 
-def hide(win=None):
-    win = win or query("focused-window")
+def hide():
+    win = query("focused-window")
     if not win:
         return
     ws = stash_ws()
@@ -68,17 +67,13 @@ def restore():
     windows.sort(key=lambda w: (w.get("focus_timestamp") or {}).get("secs", 0), reverse=True)
     win = choose(windows) if windows else None
     if win:
-        bring(win, ws)
+        here = next(w for w in query("workspaces") if w["is_focused"])
+        # Restoring from inside the stash: send it to the workspace above.
+        target = max(1, here["idx"] - 1) if here["id"] == ws["id"] else here["idx"]
+        action("move-window-to-workspace", "--window-id", win["id"], "--focus", "false", target)
+        action("focus-window", "--id", win["id"])
     if len(windows) <= 1:
         action("unset-workspace-name", NAME)
-
-
-def bring(win, ws):
-    here = next(w for w in query("workspaces") if w["is_focused"])
-    # Restoring from inside the stash: send it to the workspace above.
-    target = max(1, here["idx"] - 1) if ws and here["id"] == ws["id"] else here["idx"]
-    action("move-window-to-workspace", "--window-id", win["id"], "--focus", "false", target)
-    action("focus-window", "--id", win["id"])
 
 
 def desktop():
@@ -90,23 +85,8 @@ def desktop():
         action("focus-workspace", last_index(here["output"]))
 
 
-def toggle(app_id, *command):
-    win = next((w for w in query("windows") if w["app_id"] == app_id), None)
-    if not win:
-        action("spawn", "--", *command)
-    elif win["is_focused"]:
-        hide(win)
-    else:
-        ws = stash_ws()
-        bring(win, ws)
-        if ws and not any(w["workspace_id"] == ws["id"] for w in query("windows")):
-            action("unset-workspace-name", NAME)
-
-
 if __name__ == "__main__":
     commands = {"hide": hide, "restore": restore, "desktop": desktop}
-    if len(sys.argv) > 3 and sys.argv[1] == "toggle":
-        sys.exit(toggle(*sys.argv[2:]))
     if len(sys.argv) != 2 or sys.argv[1] not in commands:
         sys.exit(__doc__)
     commands[sys.argv[1]]()
