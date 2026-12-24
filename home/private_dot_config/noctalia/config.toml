@@ -212,7 +212,7 @@ settings = { stat = "coolant", background = false }
 [desktop_widgets.widget.sq_cpu_temp]
 type = "drae/squares:tile"
 output = "DP-2"
-cx = 2436.0
+cx = 2511.0
 cy = 1391.0
 settings = { stat = "cpu_temp", background = false }
 
@@ -220,21 +220,21 @@ settings = { stat = "cpu_temp", background = false }
 type = "drae/squares:tile"
 output = "DP-2"
 cx = 2511.0
-cy = 1391.0
+cy = 1316.0
 settings = { stat = "cpu_power", background = false }
 
 [desktop_widgets.widget.sq_gpu_power]
 type = "drae/squares:tile"
 output = "DP-2"
 cx = 2511.0
-cy = 1316.0
+cy = 1241.0
 settings = { stat = "gpu_power", background = false }
 
 [desktop_widgets.widget.sq_gpu_temp]
 type = "drae/squares:tile"
 output = "DP-2"
-cx = 2511.0
-cy = 1241.0
+cx = 2436.0
+cy = 1391.0
 settings = { stat = "gpu_temp", background = false }
 
 [desktop_widgets.widget.sq_pump_power]
