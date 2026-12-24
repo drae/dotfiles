@@ -46,3 +46,10 @@ layer-rule {
     match namespace="^noctalia-desktop-widget-drae/squares"
     background-effect { blur true; }
 }
+
+// Drop-down terminal
+layer-rule {
+    match namespace="^ghostty-quick-terminal$"
+    shadow { on; }
+    background-effect { blur true; xray false; }
+}

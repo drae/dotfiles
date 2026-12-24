@@ -241,6 +241,7 @@ binds {
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+T hotkey-overlay-title="Open a Terminal: Ghostty" { spawn "ghostty"; }
+    Mod+grave repeat=false hotkey-overlay-title="Drop-down Terminal" { spawn "ghostty" "+toggle-quick-terminal"; }
     Mod+D hotkey-overlay-title="Show Desktop" { spawn-sh "~/.local/bin/niri-stash desktop"; }
     Mod+Space hotkey-overlay-title="Run an Application" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
     Mod+S hotkey-overlay-title="Control Center" { spawn "noctalia" "msg" "panel-toggle" "control-center"; }

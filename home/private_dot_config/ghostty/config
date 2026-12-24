@@ -8,6 +8,10 @@ window-padding-x = 10
 window-padding-y = 10
 window-decoration = none
 
+# Drop-down terminal, toggled with Mod+grave in niri: height, width.
+quick-terminal-position = top
+quick-terminal-size = 45%,70%
+
 # Hosts without Ghostty's terminfo get xterm-256color over SSH.
 shell-integration-features = ssh-env
 

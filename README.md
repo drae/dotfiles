@@ -12,7 +12,7 @@ The GitHub token used by `mise install` (to avoid API rate limits) lives age-enc
 ## Niri desktop
 
 Niri + Noctalia v5, with a glass look (`niri/cfg/glass.kdl`) and Rainmeter-style tiles (the `squares` plugin).
-`niri-stash` adds minimise (`Mod+M`), restore (`Mod+Shift+M`) and show desktop (`Mod+D`).
+`niri-stash` adds minimise (`Mod+M`), restore (`Mod+Shift+M`) and show desktop (`Mod+D`). `Mod+grave` drops down a Ghostty terminal.
 
 Not in the repo, so restore by hand on a new machine:
 
