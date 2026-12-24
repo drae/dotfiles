@@ -159,6 +159,7 @@ layout {
 // Required for clipboard history integration
 // Noctalia v5 also provides the polkit agent and clipboard history.
 spawn-at-startup "noctalia"
+spawn-at-startup "ghostty" "--initial-window=false"
 
 
 environment {
@@ -239,7 +240,7 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
-    Mod+T hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
+    Mod+T hotkey-overlay-title="Open a Terminal: Ghostty" { spawn "ghostty"; }
     Mod+D hotkey-overlay-title="Show Desktop" { spawn-sh "~/.local/bin/niri-stash desktop"; }
     Mod+Space hotkey-overlay-title="Run an Application" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
     Mod+S hotkey-overlay-title="Control Center" { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
@@ -491,4 +492,5 @@ binds {
 
 // Last, so these win over the layout settings above.
 include "./cfg/glass.kdl"
+include "./cfg/shaders.kdl"
 include optional=true "./noctalia-colors.kdl"

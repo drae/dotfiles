@@ -18,6 +18,11 @@ Not in the repo, so restore by hand on a new machine:
 
 - **Fonts:** copy Poiret One, Roboto Light and Code Bold from the Rainmeter skins in OneDrive to `~/.local/share/fonts`.
 - **Wallpaper:** comes from OneDrive (`Pictures/Backgrounds`).
-- **Apps:** `pacman -S discord` (its tray icon and notifications go through Noctalia).
+- **Apps:** `pacman -S discord ghostty papirus-icon-theme qt5ct qt6ct`.
+- **Icons:** run `~/.local/share/icon-setup/papirus-gruvbox.sh`, then
+  `gsettings set org.gnome.desktop.interface icon-theme Papirus-Gruvbox`.
+- **Cursor:** put the Gruvbox variant from [sainnhe/capitaine-cursors](https://github.com/sainnhe/capitaine-cursors/releases)
+  in `~/.local/share/icons/capitaine-cursors-gruvbox`, then
+  `gsettings set org.gnome.desktop.interface cursor-theme capitaine-cursors-gruvbox`.
 - **Login screen:** run `~/.local/share/greeter-setup/1-install.sh`, sync from Noctalia's Security settings, then `2-switch.sh`
   and `3-glass.sh`. `rollback.sh` goes back to SDDM.

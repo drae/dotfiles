@@ -23,6 +23,7 @@ blur {
 // Mica: blurs the wallpaper only, which is computed once and so costs almost nothing.
 window-rule {
     match app-id="^Alacritty$"
+    match app-id="^com.mitchellh.ghostty$"
     match app-id="^org.gnome.Nautilus$"
     match app-id="^dev.noctalia.Noctalia$"
     draw-border-with-background false
