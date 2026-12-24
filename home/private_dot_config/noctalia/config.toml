@@ -104,7 +104,7 @@ background_opacity = 1.0
 border_width = 0.0
 start = ["launcher", "media"]
 center = ["workspaces"]
-end = ["tray", "volume", "notifications", "control-center", "date", "clock"]
+end = ["tray", "hass", "volume", "notifications", "control-center", "date", "clock"]
 
 # Slides up when the pointer rests on the bottom edge; stays visible on an empty workspace.
 # Top layer, so it stays out of fullscreen games.
@@ -132,6 +132,14 @@ command = "niri msg action toggle-overview"
 [hot_corners.top_right]
 action = "command"
 command = "noctalia msg panel-toggle drae/keybinds:sheet"
+
+[widget.hass]
+type = "custom_button"
+glyph = "smart-home"
+tooltip = "Home Assistant"
+
+[widget.hass.actions]
+left = "exec ~/.local/bin/hass-dashboard"
 
 [widget.media]
 hide_when_no_media = true

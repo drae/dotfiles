@@ -42,3 +42,12 @@
         match app-id="^Plex$"
         open-maximized true
     }
+
+    // Home Assistant dashboard (hass-dashboard): slides over the right-hand side
+    window-rule {
+        match app-id="^hass$"
+        open-floating true
+        default-column-width { fixed 1200; }
+        default-window-height { fixed 1380; }
+        default-floating-position x=12 y=12 relative-to="top-right"
+    }

@@ -247,6 +247,7 @@ binds {
     Mod+E hotkey-overlay-title="File Manager: Files" { spawn "nautilus" "--new-window"; }
     Mod+Y hotkey-overlay-title="File Manager: Yazi" { spawn "ghostty" "+new-window" "-e" "yazi"; }
     Mod+grave repeat=false hotkey-overlay-title="Drop-down Terminal" { spawn "ghostty" "+toggle-quick-terminal"; }
+    Mod+A repeat=false hotkey-overlay-title="Home Assistant" { spawn-sh "~/.local/bin/hass-dashboard"; }
     Mod+D hotkey-overlay-title="Show Desktop" { spawn-sh "~/.local/bin/niri-stash desktop"; }
     Mod+Space hotkey-overlay-title="Run an Application" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
     Mod+S hotkey-overlay-title="Control Center" { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
