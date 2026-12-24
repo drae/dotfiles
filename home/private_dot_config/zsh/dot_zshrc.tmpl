@@ -169,6 +169,19 @@ czmerge() {
 
 
 #
+# fastfetch: the real logo image where the terminal can show it, block characters elsewhere
+#
+fastfetch() {
+  if [[ -t 1 && $TERM == xterm-ghostty && -z $TMUX ]]; then
+    command fastfetch --logo-type kitty-direct --logo ~/.config/fastfetch/starstreak.png \
+      --logo-width 40 --logo-height 19 "$@"
+  else
+    command fastfetch "$@"
+  fi
+}
+
+
+#
 # Bindings
 #
 
