@@ -183,13 +183,23 @@ czup() {
     "$@" && return 0
     failed+=("$label"); return 1
   }
-  _czup_step "dotfiles (chezmoi update)" chezmoi update || { unfunction _czup_step; return 1; }
-  _czup_step "zinit" zsh -ic 'zinit self-update && zinit update --all --parallel --quiet'
+  # zinit runs in this shell (it's loaded here), with its pager off: self-update otherwise pages its
+  # changelog and waits for a key, and that exit status then counts as a failure
+  _czup_zinit() {
+    local pager=${ZINIT[NO_PAGER]-}
+    ZINIT[NO_PAGER]=1
+    zinit self-update && zinit update --all --parallel --quiet
+    local ret=$?
+    ZINIT[NO_PAGER]=$pager
+    return $ret
+  }
+  _czup_step "dotfiles (chezmoi update)" chezmoi update || { unfunction _czup_step _czup_zinit; return 1; }
+  _czup_step "zinit" _czup_zinit
   [[ -x $XDG_CONFIG_HOME/tmux/plugins/tpm/bin/update_plugins ]] &&
     _czup_step "tmux plugins" "$XDG_CONFIG_HOME/tmux/plugins/tpm/bin/update_plugins" all
   _czup_step "neovim plugins" nvim --headless "+Lazy! sync" +qa
   (( $+commands[tldr] )) && _czup_step "tldr pages" tldr --update
-  unfunction _czup_step
+  unfunction _czup_step _czup_zinit
   if (( ${#failed} )); then
     print -u2 -P "%F{red}czup: failed:%f ${failed[*]}"
     return 1
