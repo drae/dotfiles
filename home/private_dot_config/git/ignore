@@ -1,0 +1,21 @@
+# Global gitignore: git reads $XDG_CONFIG_HOME/git/ignore in every repo, no core.excludesFile needed.
+# For things that are about *this machine or editor*, not about any one project.
+
+# Claude Code's per-user settings for a project
+**/.claude/settings.local.json
+
+# mise: per-user overrides of a project's mise.toml
+mise.local.toml
+.mise.local.toml
+
+# Editors
+*.swp
+*.swo
+*~
+.idea/
+
+# OS junk
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
