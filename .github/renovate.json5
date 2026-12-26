@@ -42,5 +42,20 @@
       versioningTemplate: '{{#if versioning}}{{{versioning}}}{{else}}semver{{/if}}',
       extractVersionTemplate: '^v?(?<version>.*)$',
     },
+    {
+      customType: 'regex',
+      description: [
+        'GitHub archives pinned to a commit in .chezmoiexternal.toml (bumped to the latest commit on main)',
+      ],
+      managerFilePatterns: [
+        '/(^|/)\\.chezmoiexternal\\.toml$/',
+      ],
+      matchStrings: [
+        'https://github\\.com/(?<depName>[^/]+/[^/]+)/archive/(?<currentDigest>[0-9a-f]{40})\\.tar\\.gz',
+      ],
+      datasourceTemplate: 'git-refs',
+      packageNameTemplate: 'https://github.com/{{{depName}}}',
+      currentValueTemplate: 'main',
+    },
   ],
 }

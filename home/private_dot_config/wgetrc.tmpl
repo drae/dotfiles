@@ -1,0 +1,2 @@
+# wgetrc doesn't expand variables or strip quotes, so the path is filled in by chezmoi
+hsts-file = {{ joinPath .chezmoi.homeDir ".cache/wget-hsts" }}

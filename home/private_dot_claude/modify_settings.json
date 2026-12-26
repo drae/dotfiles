@@ -1,0 +1,20 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /*
+  Claude Code rewrites ~/.claude/settings.json itself (installing a plugin, /config...), so this
+  doesn't own the file: it merges the settings in .chezmoitemplates/claude-settings.json into whatever is there
+  (edit that file, not this one). Keys set here win;
+  anything else Claude Code added is kept. (Lists are replaced whole, not merged.)
+  If the merge changes nothing, the file is left byte-for-byte as it is (no key-order churn).
+*/ -}}
+{{- $managed := include ".chezmoitemplates/claude-settings.json" | fromJson -}}
+{{- $live := dict -}}
+{{- if trim .chezmoi.stdin -}}
+{{-   $live = fromJson .chezmoi.stdin -}}
+{{- end -}}
+{{- $before := toJson $live -}}
+{{- $merged := mergeOverwrite $live $managed -}}
+{{- if eq (toJson $merged) $before -}}
+{{-   .chezmoi.stdin -}}
+{{- else -}}
+{{-   toPrettyJson $merged }}
+{{ end -}}

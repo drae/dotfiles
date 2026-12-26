@@ -7,7 +7,8 @@ Host *
   UseKeychain yes
 {{- end }}
 
+# Private LAN: trust a host's key the first time it's seen, but still catch a key that changes later.
+# No agent forwarding to a whole address range: a host that answers on a 10.x address (on any network,
+# not just the homelab) would get use of your key. Use `ssh -A host` where you need it.
 Host 10.*.*.*
-  ForwardAgent yes
-  StrictHostKeyChecking no
-  UserKnownHostsFile /dev/null
+  StrictHostKeyChecking accept-new

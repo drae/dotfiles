@@ -8,11 +8,10 @@ setopt hist_ignore_space      # ignore commands that start with space
 setopt hist_verify            # show command with history expansion to user before running it
 setopt inc_append_history     # add commands to HISTFILE in order of execution
 setopt share_history          # share command history data
-setopt always_to_end          # cursor moved to the end in full completion
 setopt hash_list_all          # hash everything before completion
 setopt always_to_end          # when completing from the middle of a word, move the cursor to the end of the word
 setopt complete_in_word       # allow completion from within a word/phrase
-setopt nocorrect                # spelling correction for commands
+setopt nocorrect             # no spelling correction for commands
 setopt list_ambiguous         # complete as much of a completion until it gets ambiguous.
 setopt nolisttypes
 setopt listpacked
@@ -25,8 +24,9 @@ zle_highlight=(paste:none)    # pasted text is otherwise shown in reverse, which
 #
 # compinit (fzf-tab must load after a compinit; zinit's turbo zicompinit below runs the final one)
 #
+# The dump goes in the cache dir, not $ZDOTDIR (zinit's zicompinit below uses the same file)
 autoload -Uz compinit
-compinit
+compinit -d "$ZSH_CACHE_DIR/zcompdump"
 
 
 #
@@ -41,6 +41,8 @@ eval "$($HOME/.local/bin/mise activate zsh)"
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
 [ ! -d $ZINIT_HOME ] && mkdir -p "$(dirname $ZINIT_HOME)"
 [ ! -d $ZINIT_HOME/.git ] && git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
+typeset -gA ZINIT
+ZINIT[ZCOMPDUMP_PATH]="$ZSH_CACHE_DIR/zcompdump"
 source "${ZINIT_HOME}/zinit.zsh"
 
 autoload -Uz _zinit
@@ -50,10 +52,6 @@ autoload -Uz _zinit
 #
 # zinit plugins
 #
-
-# Prompt - colourscheme
-PURE_POWER_MODE=modern
-zinit snippet https://github.com/sainnhe/dotfiles/raw/master/.zsh-theme/gruvbox-material-dark.zsh
 
 # Terminal title
 zinit ice wait lucid
@@ -114,9 +112,6 @@ zstyle ':completion:*:descriptions' format '[%d]'
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls -1 --color=always $realpath'
 zstyle ':fzf-tab:*' switch-group ',' '.'
 
-# alias completions
-#compdef kubecolor=kubectl
-
 #
 # other app hooks
 #
@@ -137,7 +132,7 @@ zstyle ':fzf-tab:*' switch-group ',' '.'
 
 # asi: fuzzy-pick a package to install, with whatever package manager this machine has
 {{ if lookPath "apt-cache" -}}
-alias asi='apt-cache pkgnames | fzf --header "[apt:install]" | xargs -d " " -- sudo apt-get install'
+alias asi='apt-cache pkgnames | fzf --multi --header "[apt:install]" | xargs -ro sudo apt-get install'
 {{- else if lookPath "pacman" -}}
 alias asi='pacman -Slq | fzf --multi --header "[pacman:install]" | xargs -ro sudo pacman -S --needed'
 {{- else if lookPath "dnf" -}}
@@ -154,11 +149,14 @@ alias wget='wget --hsts-file="$XDG_CACHE_HOME/wget-hsts"'
 # Suffix aliases
 alias -s {yml,yaml,json,conf,ini,zsh}=nvim
 
-# czmerge: merge every open PR on the dotfiles repo, then pull + apply
+# czmerge: merge the open Renovate PRs on the dotfiles repo, then pull + apply.
+# Renovate's only: the repo is public, so anyone can open a PR, and `chezmoi update` runs whatever
+# scripts it brings (some with sudo). Review and merge anything else by hand.
 czmerge() {
   local repo
   repo=$(chezmoi git -- remote get-url origin) || return
-  gh pr list -R "$repo" --state open --json number -q '.[].number' |
+  gh pr list -R "$repo" --state open --app renovate --json number,isCrossRepository \
+    -q '.[] | select(.isCrossRepository | not) | .number' |
     xargs -r -I{} gh pr merge {} -R "$repo" --merge --delete-branch
   # chezmoi update pulls the *current* branch; if the source repo was left on a
   # feature branch whose remote was just deleted, the pull fails. Go back to main.
