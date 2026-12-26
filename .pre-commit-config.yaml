@@ -1,0 +1,22 @@
+# Checks run on every commit in this repo, including the ones `chezmoi add`/`edit` make.
+# The repo is public, so the point is mainly to stop a secret before it's committed.
+# Hooks are installed by .chezmoiscripts/run_onchange_after_21-pre-commit-hooks.sh.tmpl.
+repos:
+  # gitleaks: the binary comes from mise (pinned in mise/config.toml, bumped by Renovate)
+  - repo: local
+    hooks:
+      - id: gitleaks
+        name: Detect hardcoded secrets (gitleaks)
+        entry: gitleaks git --pre-commit --redact --staged --verbose
+        language: system
+        pass_filenames: false
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: detect-private-key
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: check-toml
+      - id: check-yaml

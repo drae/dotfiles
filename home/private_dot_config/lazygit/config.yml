@@ -1,0 +1,25 @@
+# NB: not a chezmoi template - the {{...}} below are lazygit's own (diffRenderers command templates)
+gui:
+  # gruvbox-material dark, to match tmux/nvim
+  theme:
+    activeBorderColor: ['#a9b665', bold]
+    inactiveBorderColor: ['#504945']
+    searchingActiveBorderColor: ['#d8a657', bold]
+    optionsTextColor: ['#7daea3']
+    selectedLineBgColor: ['#3c3836']
+    inactiveViewSelectedLineBgColor: ['#32302f']
+    cherryPickedCommitFgColor: ['#89b482']
+    cherryPickedCommitBgColor: ['#45403d']
+    unstagedChangesColor: ['#ea6962']
+    defaultFgColor: ['#d4be98']
+
+git:
+  # `|` cycles: delta (side by side when the panel is wide enough), then lazygit's own renderer
+  diffRenderers:
+    - command: delta --paging=never --no-gitconfig --syntax-theme=gruvbox-dark {{if gt .width 160}}--side-by-side{{end}}
+      name: delta
+    - type: builtin
+      name: plain
+
+os:
+  editPreset: nvim

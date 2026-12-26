@@ -1,0 +1,5 @@
+# gruvbox, to match everything else
+--theme="gruvbox-dark"
+# line numbers, git changes and file header; `bat -p` for plain
+--style="numbers,changes,header"
+--italic-text=always

@@ -1,0 +1,4 @@
+[updates]
+# keep the page cache fresh without having to remember `tldr --update`
+auto_update = true
+auto_update_interval_hours = 168

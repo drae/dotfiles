@@ -31,3 +31,12 @@ Not in the repo, so restore by hand on a new machine:
   `gsettings set org.gnome.desktop.interface cursor-theme capitaine-cursors-gruvbox`.
 - **Login screen:** run `~/.local/share/greeter-setup/1-install.sh`, sync from Noctalia's Security settings, then `2-switch.sh`
   and `3-glass.sh`. `rollback.sh` goes back to SDDM.
+
+## Handy commands
+
+- `czup`: update everything - `chezmoi update`, then zinit, tmux and neovim plugins and the tldr pages.
+- `czmerge`: merge the open Renovate PRs, then `chezmoi update`.
+- `git dd` / `ds` / `dl`: `diff` / `show` / `log -p` through delta (plain git commands stay plain). In lazygit, `|` switches between delta and lazygit's own diff view.
+- `/czcheck` in Claude Code: a read-only health check of the dotfiles on this machine.
+
+Commits to this repo run gitleaks (and a few other checks) through pre-commit, installed by `chezmoi apply`.
