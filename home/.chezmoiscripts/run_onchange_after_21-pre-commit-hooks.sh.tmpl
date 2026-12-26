@@ -1,0 +1,19 @@
+{{ if (eq .chezmoi.os "linux" "darwin") -}}
+#!/usr/bin/env bash
+# Install the git hooks from .pre-commit-config.yaml (gitleaks etc.) into this dotfiles repo, so the
+# commits `chezmoi add`/`edit` make are checked too. pre-commit and gitleaks come from mise (script 20).
+# .pre-commit-config.yaml hash: {{ include (joinPath .chezmoi.workingTree ".pre-commit-config.yaml") | sha256sum }}
+
+set -euo pipefail
+
+export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
+
+if ! command -v pre-commit >/dev/null; then
+  echo "pre-commit not installed - skipping git hooks (run 'mise install', then 'chezmoi apply')" >&2
+  exit 0
+fi
+
+cd {{ .chezmoi.workingTree | quote }}
+pre-commit install
+pre-commit install-hooks # fetch the hook environments now rather than on the first commit
+{{ end -}}

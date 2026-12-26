@@ -23,6 +23,21 @@
 [alias]
 	lg = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
 	lga = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --all
+	# delta only when asked for: git dd (diff), ds (show), dl (log -p). Plain diff/show/log and
+	# add -p stay as they are, so delta never gets in the way of copying, piping or patching.
+	dd = diff
+	ds = show
+	dl = log -p
+
+[pager]
+	dd = delta
+	ds = delta
+	dl = delta
+
+[delta]
+	syntax-theme = gruvbox-dark
+	line-numbers = true
+	navigate = true # n / N jump between files
 
 [init]
 	defaultBranch = main

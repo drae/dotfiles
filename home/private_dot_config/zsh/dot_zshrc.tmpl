@@ -173,6 +173,36 @@ czmerge() {
 }
 
 
+# czup: bring this machine up to date - dotfiles, then the plugin managers that aren't pinned in
+# the repo. (mise tools follow mise/config.toml: `chezmoi update` installs them when it changes.)
+czup() {
+  local failed=()
+  _czup_step() {
+    local label=$1; shift
+    print -P "%F{green}==>%f $label"
+    "$@" && return 0
+    failed+=("$label"); return 1
+  }
+  _czup_step "dotfiles (chezmoi update)" chezmoi update || { unfunction _czup_step; return 1; }
+  _czup_step "zinit" zsh -ic 'zinit self-update && zinit update --all --parallel --quiet'
+  [[ -x $XDG_CONFIG_HOME/tmux/plugins/tpm/bin/update_plugins ]] &&
+    _czup_step "tmux plugins" "$XDG_CONFIG_HOME/tmux/plugins/tpm/bin/update_plugins" all
+  _czup_step "neovim plugins" nvim --headless "+Lazy! sync" +qa
+  (( $+commands[tldr] )) && _czup_step "tldr pages" tldr --update
+  unfunction _czup_step
+  if (( ${#failed} )); then
+    print -u2 -P "%F{red}czup: failed:%f ${failed[*]}"
+    return 1
+  fi
+}
+
+
+#
+# bat as the man pager (colours man pages; the LESS_TERMCAP colours in .zshenv cover plain less)
+#
+(( $+commands[bat] )) && export MANPAGER="bat -plman"
+
+
 #
 # fastfetch: the real logo image where the terminal can show it, block characters elsewhere
 #
