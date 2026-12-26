@@ -11,8 +11,15 @@ set -euo pipefail
 export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
 
 {{ if and (stat (joinPath .chezmoi.sourceDir ".github-token.age")) (stat (joinPath .chezmoi.homeDir ".config/chezmoi/key.txt")) -}}
-# Authenticated GitHub API = 5000 req/h instead of 60 (avoids rate-limit failures mid-install)
-export GITHUB_TOKEN={{ include ".github-token.age" | decrypt | trim | quote }}
+# Authenticated GitHub API = 5000 req/h instead of 60 (avoids rate-limit failures mid-install).
+# Decrypted when the script runs, not when the template renders, so the token never appears in the
+# rendered script (`chezmoi cat`/`diff`, chezmoi's temp copy of the script).
+if GITHUB_TOKEN="$("${CHEZMOI_EXECUTABLE:-chezmoi}" decrypt {{ joinPath .chezmoi.sourceDir ".github-token.age" | quote }})"; then
+  export GITHUB_TOKEN
+else
+  unset GITHUB_TOKEN
+  echo "couldn't decrypt the GitHub token - installing unauthenticated" >&2
+fi
 {{ end -}}
 
 # pypi: tools (ansible-core, yamllint) need python to exist first; a missing prebuilt must not block the rest

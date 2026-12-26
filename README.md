@@ -9,6 +9,9 @@
 The GitHub token used by `mise install` (to avoid API rate limits) lives age-encrypted in
 `home/.github-token.age`. To replace it: `printf '%s' "$TOKEN" | chezmoi encrypt > home/.github-token.age`
 
+`chezmoi add`/`edit` commit but don't push (the repo is public): check what's going out with
+`chezmoi git log -- -p @{u}..`, then `chezmoi git push`. `czmerge` merges only Renovate's PRs; review anything else by hand.
+
 ## Niri desktop
 
 Niri + Noctalia v5, with a glass look (`niri/cfg/glass.kdl`) and Rainmeter-style tiles (the `squares` plugin).

@@ -1,16 +1,33 @@
-README.md
 .zcompdump
 .tool-versions
-.archive
 {{- /* No age key yet (fresh machine): skip encrypted files rather than fail the whole apply */}}
 {{ if not (stat (joinPath .chezmoi.homeDir ".config/chezmoi/key.txt")) }}
 .ssh/id_ed25519
 .ssh/id_ed25519.pub
 {{ end }}
 
-{{- /* Windows pinentry is only useful under WSL */}}
-{{ if not (and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft")) }}
-.gnupg/pinentry.exe
+{{- $wsl := and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") }}
+
+{{- /* Opening files/URLs with the Windows handler is only useful under WSL */}}
+{{ if not $wsl }}
 .local/bin/wsl-open
 .local/bin/xdg-open
+{{ end }}
+
+{{- /* The Linux desktop (niri + Noctalia and friends): not on WSL or macOS */}}
+{{ if or $wsl (ne .chezmoi.os "linux") }}
+.config/niri
+.config/noctalia
+.config/gtk-3.0
+.config/qt5ct
+.config/qt6ct
+.config/xdg-terminals.list
+.config/code-flags.conf
+.local/bin/niri-float-popups
+.local/bin/niri-stash
+.local/bin/plex-desktop
+.local/share/applications
+.local/share/greeter-setup
+.local/share/icon-setup
+.local/share/noctalia
 {{ end }}

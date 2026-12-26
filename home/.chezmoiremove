@@ -11,3 +11,8 @@
 .config/nvim/lua/plugins/gitsigns.lua
 .config/nvim/lua/plugins/multiple-cusors.lua
 .config/nvim/lua/plugins/gruvbox..lua
+
+# GPG no longer used (git signs with SSH): remove the files chezmoi deployed, keep the rest of ~/.gnupg
+.gnupg/gpg-agent.conf
+.gnupg/gpg.conf
+.gnupg/pinentry.exe
