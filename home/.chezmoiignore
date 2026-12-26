@@ -8,9 +8,8 @@
 
 {{- $wsl := and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") }}
 
-{{- /* Windows pinentry is only useful under WSL */}}
+{{- /* Opening files/URLs with the Windows handler is only useful under WSL */}}
 {{ if not $wsl }}
-.gnupg/pinentry.exe
 .local/bin/wsl-open
 .local/bin/xdg-open
 {{ end }}
