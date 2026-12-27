@@ -50,6 +50,11 @@ enabled = true
 blur_intensity = 0.6
 tint_intensity = 0.35
 
+# Strong blur, like the Windows sign-in screen; the login screen is matched by greeter-setup/3-glass.sh
+[lockscreen]
+blur_intensity = 0.85
+tint_intensity = 0.2
+
 # Same clock as the desktop, larger
 [lockscreen_widgets]
 enabled = true
@@ -70,7 +75,7 @@ placement_height = 1440.0
 background = false
 center_text = true
 color = "#ffffff"
-font_family = "Poiret One"
+font_family = "Montserrat Ultra Light"
 format = "{:%H:%M}"
 
 [lockscreen_widgets.widget.date]
@@ -87,7 +92,7 @@ placement_height = 1440.0
 background = false
 center_text = true
 color = "#ffffff"
-font_family = "Roboto Light"
+font_family = "Montserrat Light"
 format = "{:%A, %d %B}"
 
 # Off because location lookup was off in v4. Set [location] address to use it.
