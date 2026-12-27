@@ -7,7 +7,7 @@ window-padding-y = 10
 window-decoration = none
 
 # As in Windows Terminal: 180x55 characters, tabs always shown.
-# niri/cfg/rules.kdl floats the window in the centre; Mod+T opens a tab in it.
+# niri tiles normal windows, so the size only applies when one floats. Mod+T opens a tab.
 window-width = 180
 window-height = 55
 window-show-tab-bar = always
@@ -16,6 +16,8 @@ window-show-tab-bar = always
 gtk-wide-tabs = false
 gtk-toolbar-style = flat
 gtk-custom-css = tabs.css
+# No progress line across the top: it moves in jerks, and Claude Code shows a spinner in the tab title.
+progress-style = false
 
 # Quake terminal, toggled with Super+grave in niri. Hides when another window is clicked.
 # When centred, Ghostty 1.4 reads this as width, height (its docs say the reverse). Same size as 180x55.
