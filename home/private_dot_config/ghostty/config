@@ -12,9 +12,16 @@ window-width = 180
 window-height = 55
 window-show-tab-bar = always
 
-# Drop-down terminal, toggled with Mod+grave in niri: height, width.
-quick-terminal-position = top
-quick-terminal-size = 45%,70%
+# Rounded tabs like Windows Terminal; the styling is in tabs.css.
+gtk-wide-tabs = false
+gtk-toolbar-style = flat
+gtk-custom-css = tabs.css
+
+# Quake terminal, toggled with Super+grave in niri. Hides when another window is clicked.
+# When centred, Ghostty 1.4 reads this as width, height (its docs say the reverse). Same size as 180x55.
+quick-terminal-position = center
+quick-terminal-size = 1826px,1126px
+quick-terminal-autohide = true
 
 # Hosts without Ghostty's terminfo get xterm-256color over SSH.
 shell-integration-features = ssh-env
