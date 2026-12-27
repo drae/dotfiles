@@ -10,9 +10,12 @@ for v in "$blur" "$tint"; do
 done
 [[ -f $f ]] || { echo "$f not found"; exit 1; }
 
+# A monitor entry without a wallpaper path hides the wallpaper, so only add one if Sync has it.
+has=0; grep -qs '^\[appearance\.wallpapers\.DP-2\]' "${f%/*}/sync.toml" && has=1
+
 new=$(mktemp); trap 'rm -f "$new"' EXIT
 # Replace blur/tint in the two wallpaper tables, keep everything else, add missing tables.
-awk -v blur="$blur" -v tint="$tint" '
+awk -v has="$has" -v blur="$blur" -v tint="$tint" '
   function put(h) { print h; print "blur = " blur; print "tint = " tint }
   /^\[/ {
     ours = ($0 ~ /^\[appearance\.wallpaper\]/ || $0 ~ /^\[appearance\.wallpapers\.DP-2\]/)
@@ -24,7 +27,7 @@ awk -v blur="$blur" -v tint="$tint" '
   { print }
   END {
     if (!a) { print ""; put("[appearance.wallpaper]") }
-    if (!b) { print ""; put("[appearance.wallpapers.DP-2]") }
+    if (!b && has) { print ""; put("[appearance.wallpapers.DP-2]") }
   }' "$f" > "$new"
 
 cp -a "$f" "$f.bak"
