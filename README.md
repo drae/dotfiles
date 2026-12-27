@@ -29,8 +29,8 @@ Not in the repo, so restore by hand on a new machine:
 - **Cursor:** put the Gruvbox variant from [sainnhe/capitaine-cursors](https://github.com/sainnhe/capitaine-cursors/releases)
   in `~/.local/share/icons/capitaine-cursors-gruvbox`, then
   `gsettings set org.gnome.desktop.interface cursor-theme capitaine-cursors-gruvbox`.
-- **Login screen:** run `~/.local/share/greeter-setup/1-install.sh`, sync from Noctalia's Security settings, then `2-switch.sh`
-  and `3-glass.sh`. `rollback.sh` goes back to SDDM.
+- **Login screen:** run `~/.local/share/greeter-setup/1-install.sh`, sync from Noctalia's Security settings, then `2-switch.sh`,
+  `3-glass.sh` (blur) and `4-layout.sh` (clock and font). `rollback.sh` goes back to SDDM.
 
 ## Handy commands
 
