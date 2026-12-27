@@ -30,4 +30,5 @@
 .local/share/greeter-setup
 .local/share/icon-setup
 .local/share/noctalia
+.local/share/refind-setup
 {{ end }}
