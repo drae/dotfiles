@@ -1,0 +1,39 @@
+/* Tabs like Windows Terminal (WinUI 3): rounded top corners, square bottom,
+   the active tab runs into the terminal. Colours follow the desktop theme. */
+tabbar .box {
+  background-color: color-mix(in srgb, var(--window-bg-color) 50%, black);
+  box-shadow: none;
+  padding: 0;
+}
+tabbar tabbox {
+  padding: 7px 6px 0 6px;
+  min-height: 34px;
+}
+tabbar .start-action,
+tabbar .end-action { padding: 5px; }
+
+tabbar tabbox > tabboxchild,
+tabbar tab { border-radius: 8px 8px 0 0; }
+
+tabbar tab,
+tabbar tabbox.single-tab tab {
+  min-height: 28px;
+  padding: 3px 6px;
+  background-color: color-mix(in srgb, var(--window-bg-color) 82%, black);
+  color: color-mix(in srgb, var(--window-fg-color) 65%, transparent);
+}
+tabbar tab:hover {
+  background-color: color-mix(in srgb, var(--window-bg-color) 92%, black);
+  color: var(--window-fg-color);
+}
+tabbar tab:selected,
+tabbar tab:selected:hover,
+tabbar tab:selected:active,
+tabbar tabbox.single-tab tab,
+tabbar tabbox.single-tab tab:hover,
+tabbar tabbox.single-tab tab:active {
+  background-color: var(--window-bg-color);
+  color: var(--window-fg-color);
+}
+tabbar tabbox > separator { opacity: 0; }
+tabbar tab button.image-button { border-radius: 4px; }
