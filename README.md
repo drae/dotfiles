@@ -31,6 +31,8 @@ Not in the repo, so restore by hand on a new machine:
   `gsettings set org.gnome.desktop.interface cursor-theme capitaine-cursors-gruvbox`.
 - **Login screen:** run `~/.local/share/greeter-setup/1-install.sh`, sync from Noctalia's Security settings, then `2-switch.sh`
   and `3-glass.sh`. `rollback.sh` goes back to SDDM.
+- **Boot menu:** run `~/.local/share/refind-setup/1-install.sh` (rEFInd in front of systemd-boot, for one trial boot) and
+  try Windows; run it again and pick CachyOS, then `2-switch.sh` to keep it. `rollback.sh` goes back to systemd-boot alone.
 
 ## Handy commands
 
