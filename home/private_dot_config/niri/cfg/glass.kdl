@@ -2,7 +2,13 @@
 
 layout {
     gaps 12
-    focus-ring { on; width 2; }
+    focus-ring {
+        on
+        width 2
+        active-color "#d8a657"
+        inactive-color "#a8998440"
+        urgent-color "#ea6962"
+    }
     shadow {
         on
         softness 40
@@ -23,7 +29,6 @@ blur {
 // Mica: blurs the wallpaper only, which is computed once and so costs almost nothing.
 window-rule {
     match app-id="^org.gnome.Nautilus$"
-    match app-id="^dev.noctalia.Noctalia$"
     draw-border-with-background false
     background-effect { blur true; }
 }
@@ -33,15 +38,9 @@ window-rule {
     opacity 0.9
 }
 
-// Panels sit on top of windows, so these blur whatever is really behind them.
-layer-rule {
-    match namespace="^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$"
-    background-effect { xray false; }
-}
-
 // Frosted Squares tiles (not the clock, which has no background)
 layer-rule {
-    match namespace="^noctalia-desktop-widget-drae/squares:tile"
+    match namespace="^dms:desktop-widget:squares"
     background-effect { blur true; }
 }
 
@@ -53,6 +52,6 @@ layer-rule {
 
 // Blurred wallpaper behind the overview
 layer-rule {
-    match namespace="^noctalia-backdrop"
+    match namespace="^dms:blurwallpaper$"
     place-within-backdrop true
 }

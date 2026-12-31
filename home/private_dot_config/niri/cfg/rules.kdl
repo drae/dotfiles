@@ -11,11 +11,6 @@
        open-focused false
     }
 
-//    layer-rule {
-//        match namespace="^noctalia-wallpaper*"
-//        place-within-backdrop true
-//    }
-
     // Games: allow VRR while one is on screen (the output is set to on-demand)
     window-rule {
         match app-id="^steam_app_"
@@ -24,7 +19,7 @@
     }
 
     window-rule {
-        match app-id="dev.noctalia.Noctalia"
+        match app-id="^dev.duxlabs.shell$"
         open-floating true
         default-column-width { fixed 1080; }
         default-window-height { fixed 920; }

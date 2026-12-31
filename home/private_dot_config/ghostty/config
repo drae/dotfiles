@@ -32,5 +32,5 @@ shell-integration-features = ssh-env
 gtk-single-instance = true
 quit-after-last-window-closed = false
 
-# Written by Noctalia
-config-file = ?noctalia-colors
+# Written by DMS
+config-file = ?themes/dankcolors

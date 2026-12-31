@@ -1,0 +1,13 @@
+{
+  "id": "hassButton",
+  "name": "Home Assistant window",
+  "description": "Bar button that opens the hass-dashboard app",
+  "version": "1.0.0",
+  "author": "drae",
+  "type": "widget",
+  "capabilities": ["dankbar-widget"],
+  "component": "./HassButton.qml",
+  "icon": "home",
+  "requires_dms": ">=2.2.0",
+  "permissions": ["settings_read", "process"]
+}

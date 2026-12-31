@@ -1,0 +1,133 @@
+{
+  "desktopWidgetInstances": [
+    {
+      "id": "dw_clock",
+      "widgetType": "minimoClock",
+      "name": "Clock",
+      "enabled": true,
+      "config": {
+        "displayPreferences": [
+          "all"
+        ],
+        "syncPositionAcrossScreens": true
+      }
+    },
+    {
+      "id": "dw_sq_gpu",
+      "widgetType": "squares",
+      "name": "Tile: gpu",
+      "enabled": true,
+      "config": {
+        "displayPreferences": [
+          "all"
+        ],
+        "syncPositionAcrossScreens": true,
+        "stat": "gpu"
+      }
+    },
+    {
+      "id": "dw_sq_cpu",
+      "widgetType": "squares",
+      "name": "Tile: cpu",
+      "enabled": true,
+      "config": {
+        "displayPreferences": [
+          "all"
+        ],
+        "syncPositionAcrossScreens": true,
+        "stat": "cpu"
+      }
+    },
+    {
+      "id": "dw_sq_ram",
+      "widgetType": "squares",
+      "name": "Tile: ram",
+      "enabled": true,
+      "config": {
+        "displayPreferences": [
+          "all"
+        ],
+        "syncPositionAcrossScreens": true,
+        "stat": "ram"
+      }
+    },
+    {
+      "id": "dw_sq_coolant",
+      "widgetType": "squares",
+      "name": "Tile: coolant",
+      "enabled": true,
+      "config": {
+        "displayPreferences": [
+          "all"
+        ],
+        "syncPositionAcrossScreens": true,
+        "stat": "coolant"
+      }
+    },
+    {
+      "id": "dw_sq_gpu_temp",
+      "widgetType": "squares",
+      "name": "Tile: gpu temp",
+      "enabled": true,
+      "config": {
+        "displayPreferences": [
+          "all"
+        ],
+        "syncPositionAcrossScreens": true,
+        "stat": "gpu_temp"
+      }
+    },
+    {
+      "id": "dw_sq_cpu_temp",
+      "widgetType": "squares",
+      "name": "Tile: cpu temp",
+      "enabled": true,
+      "config": {
+        "displayPreferences": [
+          "all"
+        ],
+        "syncPositionAcrossScreens": true,
+        "stat": "cpu_temp"
+      }
+    },
+    {
+      "id": "dw_sq_cpu_power",
+      "widgetType": "squares",
+      "name": "Tile: cpu power",
+      "enabled": true,
+      "config": {
+        "displayPreferences": [
+          "all"
+        ],
+        "syncPositionAcrossScreens": true,
+        "stat": "cpu_power"
+      }
+    },
+    {
+      "id": "dw_sq_gpu_power",
+      "widgetType": "squares",
+      "name": "Tile: gpu power",
+      "enabled": true,
+      "config": {
+        "displayPreferences": [
+          "all"
+        ],
+        "syncPositionAcrossScreens": true,
+        "stat": "gpu_power"
+      }
+    },
+    {
+      "id": "dw_sq_pump_power",
+      "widgetType": "squares",
+      "name": "Tile: pump power",
+      "enabled": true,
+      "config": {
+        "displayPreferences": [
+          "all"
+        ],
+        "syncPositionAcrossScreens": true,
+        "stat": "pump_power"
+      }
+    }
+  ]
+}

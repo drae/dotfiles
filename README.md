@@ -14,11 +14,16 @@ The GitHub token used by `mise install` (to avoid API rate limits) lives age-enc
 
 ## Niri desktop
 
-Niri + Noctalia v5, with a glass look (`niri/cfg/glass.kdl`) and Rainmeter-style tiles (the `squares` plugin).
-`niri-stash` adds minimise (`Mod+M`), restore (`Mod+Shift+M`) and show desktop (`Mod+D`). `Mod+grave` drops down a Ghostty terminal, `Mod+Shift+/` shows every shortcut (the `keybinds` plugin), `Mod+Y` opens Yazi.
+Niri + DMS (Dux Modular Shell), with a glass look (`niri/cfg/glass.kdl`) and Rainmeter-style tiles (the `squares` plugin).
+`niri-stash` adds minimise (`Mod+M`), restore (`Mod+Shift+M`) and show desktop (`Mod+D`). `Mod+grave` drops down a Ghostty terminal, `Mod+Shift+/` shows every shortcut, `Mod+Y` opens Yazi.
+
+DMS settings are in `~/.config/dms/config.d/`. Changes made in its Settings window are written back there or to
+`settings.json`, so check `chezmoi diff` after using it.
 
 Not in the repo, so restore by hand on a new machine:
 
+- **Shell:** `pacman -S dux-shell matugen cava ttf-montserrat ttf-opensans`, then, before DMS first starts, run
+  `~/.local/share/dms-setup/seed.sh` (widget positions, dock pins and wallpaper for a 2560x1440 screen).
 - **Fonts:** copy Poiret One, Roboto Light and Code Bold from the Rainmeter skins in OneDrive to `~/.local/share/fonts`.
 - **Wallpaper:** comes from OneDrive (`Pictures/Backgrounds`).
 - **Apps:** `pacman -S discord ghostty ghostty-nautilus xdg-terminal-exec papirus-icon-theme qt5ct qt6ct yazi resvg gst-plugins-good`.
@@ -29,7 +34,7 @@ Not in the repo, so restore by hand on a new machine:
 - **Cursor:** put the Gruvbox variant from [sainnhe/capitaine-cursors](https://github.com/sainnhe/capitaine-cursors/releases)
   in `~/.local/share/icons/capitaine-cursors-gruvbox`, then
   `gsettings set org.gnome.desktop.interface cursor-theme capitaine-cursors-gruvbox`.
-- **Login screen:** run `~/.local/share/greeter-setup/1-install.sh`, sync from Noctalia's Security settings, then `2-switch.sh`,
+- **Login screen:** run `~/.local/share/greeter-setup/1-install.sh`, sync from Noctalia's Security settings (the login screen still needs Noctalia), then `2-switch.sh`,
   `3-glass.sh` (blur) and `4-layout.sh` (clock and font). `rollback.sh` goes back to SDDM.
 - **Boot menu:** run `~/.local/share/refind-setup/1-install.sh` (rEFInd in front of systemd-boot, for one trial boot) and
   try Windows; run it again and pick CachyOS, then `2-switch.sh` to keep it. `rollback.sh` goes back to systemd-boot alone.

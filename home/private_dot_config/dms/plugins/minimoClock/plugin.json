@@ -1,0 +1,13 @@
+{
+  "id": "minimoClock",
+  "name": "Minimo clock",
+  "description": "One-line clock after the mínimo Rainmeter skin",
+  "version": "2.0.0",
+  "author": "drae",
+  "type": "desktop",
+  "capabilities": ["desktop-widget", "clock"],
+  "component": "./MinimoClock.qml",
+  "icon": "schedule",
+  "requires_dms": ">=2.2.0",
+  "permissions": ["settings_read"]
+}

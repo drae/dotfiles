@@ -1,0 +1,18 @@
+{
+  "currentThemeName": "custom",
+  "currentThemeCategory": "custom",
+  "customThemeFile": "~/.config/dms/themes/gruvbox-material-medium.json",
+  "radiusStrength": 0,
+  "fontFamily": "Open Sans",
+  "weatherEnabled": false,
+  "blurredWallpaperLayer": true,
+  "matugenTemplateNiri": false,
+  "acMonitorTimeout": 300,
+  "acSuspendTimeout": 1800,
+  "acLockTimeout": 2400,
+  "lockBeforeSuspend": true,
+  "lockScreenBlurStrength": 85,
+  "lockScreenScrimOpacity": 20,
+  "lockScreenFontFamily": "Montserrat Light",
+  "lockDateFormat": "dddd, dd MMMM"
+}

@@ -8,7 +8,7 @@
     scale 1 // No scaling (use 2 for HiDPI)
 }
 
-// Change DP-2 here and in noctalia/config.toml if the cable moves port (see `niri msg outputs`).
+// Change DP-2 here if the cable moves port (see `niri msg outputs`).
 output "DP-2" {
     mode "2560x1440@144.000"
     scale 1

@@ -1,0 +1,30 @@
+{
+  "name": "Gruvbox Material Medium",
+  "dark": {
+    "name": "Gruvbox Material Medium",
+    "primary": "#a9b665",
+    "primaryText": "#282828",
+    "primaryContainer": "#555c34",
+    "secondary": "#d8a657",
+    "surface": "#1b1b1b",
+    "surfaceText": "#ddc7a1",
+    "surfaceVariant": "#282828",
+    "surfaceVariantText": "#d4be98",
+    "surfaceTint": "#3b4439",
+    "background": "#282828",
+    "backgroundText": "#ddc7a1",
+    "outline": "#a89984",
+    "surfaceContainerLowest": "#141617",
+    "surfaceContainerLow": "#292828",
+    "surfaceContainer": "#32302f",
+    "surfaceContainerHigh": "#45403d",
+    "surfaceContainerHighest": "#5a524c",
+    "error": "#ea6962",
+    "warning": "#e78a4e",
+    "info": "#7daea3",
+    "terminalColors": [
+      "#3c3836", "#ea6962", "#a9b665", "#d8a657", "#7daea3", "#d3869b", "#89b482", "#d4be98",
+      "#928374", "#ea6962", "#a9b665", "#d8a657", "#7daea3", "#d3869b", "#89b482", "#ddc7a1"
+    ]
+  }
+}

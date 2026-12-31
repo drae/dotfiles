@@ -54,7 +54,7 @@ def choose(windows):
         return windows[0]
     labels = [f"{n}. {w['title'] or w['app_id']}  ({w['app_id']})".replace("\n", " ")
               for n, w in enumerate(windows, 1)]
-    pick = subprocess.run(["noctalia", "dmenu", "-p", "Restore"], input="\n".join(labels),
+    pick = subprocess.run(["dms", "dmenu", "-p", "Restore"], input="\n".join(labels),
                           capture_output=True, text=True).stdout.strip()
     return windows[labels.index(pick)] if pick in labels else None
 

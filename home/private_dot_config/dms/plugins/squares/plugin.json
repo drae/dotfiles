@@ -1,0 +1,14 @@
+{
+  "id": "squares",
+  "name": "Squares",
+  "description": "System tiles after the Encoded Squares Rainmeter skin",
+  "version": "2.0.0",
+  "author": "drae",
+  "type": "desktop",
+  "capabilities": ["desktop-widget"],
+  "component": "./Tile.qml",
+  "settings": "./TileSettings.qml",
+  "icon": "monitoring",
+  "requires_dms": ">=2.2.0",
+  "permissions": ["settings_read", "settings_write", "process"]
+}

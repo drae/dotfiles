@@ -14,10 +14,11 @@
 .local/bin/xdg-open
 {{ end }}
 
-{{- /* The Linux desktop (niri + Noctalia and friends): not on WSL or macOS */}}
+{{- /* The Linux desktop (niri + DMS and friends): not on WSL or macOS */}}
 {{ if or $wsl (ne .chezmoi.os "linux") }}
 .config/niri
 .config/noctalia
+.config/dms
 .config/gtk-3.0
 .config/qt5ct
 .config/qt6ct
@@ -27,6 +28,7 @@
 .local/bin/niri-stash
 .local/bin/plex-desktop
 .local/share/applications
+.local/share/dms-setup
 .local/share/greeter-setup
 .local/share/icon-setup
 .local/share/noctalia
